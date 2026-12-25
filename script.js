@@ -686,6 +686,37 @@ import { WRAPPED_DATA, computeTotalDays, validateWrappedData } from "./data.js";
     });
   }
 
+  /* Background asset resolution: full original (ext chain) + medium, probed lazily. */
+  function resolvePhotoAssets(src) {
+    function probe(path) {
+      return new Promise(function (resolve) {
+        var probeImg = new Image();
+        probeImg.onload = function () { resolve(path); };
+        probeImg.onerror = function () { resolve(null); };
+        probeImg.src = path;
+      });
+    }
+    var stem = src.replace(/\.[^.]+$/, "");
+    var fullPromise = new Promise(function (resolve) {
+      var candidates = [src, stem + ".png", stem + ".webp"];
+      var seen = [];
+      function attempt(i) {
+        if (i >= candidates.length) { resolve(src); return; }
+        var candidate = candidates[i];
+        if (seen.indexOf(candidate) !== -1) { attempt(i + 1); return; }
+        seen.push(candidate);
+        var probeImg = new Image();
+        probeImg.onload = function () { resolve(candidate); };
+        probeImg.onerror = function () { attempt(i + 1); };
+        probeImg.src = candidate;
+      }
+      attempt(0);
+    });
+    return Promise.all([fullPromise, probe(mediumSrcFor(src))]).then(function (results) {
+      return { full: results[0], medium: results[1] };
+    });
+  }
+
   function openPhotosDrawer(monthIndex, trigger) {
     var monthData = months[monthIndex];
     if (!monthData || !photosDrawer) return;
@@ -722,7 +753,7 @@ import { WRAPPED_DATA, computeTotalDays, validateWrappedData } from "./data.js";
       var img = document.createElement("img");
       img.src = thumbSrc;
       img.alt = entry.photo.caption || ((monthData.label || "Month") + " photo " + (photoIndex + 1));
-      img.loading = "lazy";
+      img.loading = photoIndex < 6 ? "eager" : "lazy";
       img.decoding = "async";
       var triedFull = false;
       img.addEventListener("error", function () {
@@ -739,12 +770,15 @@ import { WRAPPED_DATA, computeTotalDays, validateWrappedData } from "./data.js";
       if (entry.photo.caption) figure.appendChild(el("figcaption", "slot-caption", entry.photo.caption));
       photosDrawerGrid.appendChild(figure);
     });
-    Promise.all(entries.map(function (entry) {
-      return resolvePhotoPair(entry.photo.src);
-    })).then(function (resolvedPairs) {
-      monthData._resolvedPhotos = resolvedPairs.map(function (pair) { return pair.full; });
-      monthData._mediumPhotos = resolvedPairs.map(function (pair) { return pair.medium; });
-    });
+    /* Background: resolve full + medium paths after thumbnails get bandwidth first. */
+    setTimeout(function () {
+      Promise.all(entries.map(function (entry) {
+        return resolvePhotoAssets(entry.photo.src);
+      })).then(function (resolvedPairs) {
+        monthData._resolvedPhotos = resolvedPairs.map(function (pair) { return pair.full; });
+        monthData._mediumPhotos = resolvedPairs.map(function (pair) { return pair.medium; });
+      });
+    }, 400);
   }
 
   function closePhotosDrawer() {
