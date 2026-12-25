@@ -399,6 +399,13 @@
 - **Key Contracts / Decisions Locked:** Story text verbatim (wording/spelling preserved); renders only in the Story sheet with pre-line breaks. Remaining months (Mar–Dec) still await user text.
 - **Handoff Notes:** Verified ESM syntax ✅, logic test ✅ (Jan + Feb stories asserted), committed + pushed. Hard-refresh → February → Story: the three paragraphs show with clean spacing, waiting placeholder gone for Feb.
 
+## 2026-12-25 — scrum-master (March story + key moments added from user's text)
+
+- **User Request Handled:** User supplied March's full story (7th March first-meet account: train/Kanpur/Kalyanpur late arrival, yellow-top first sight, Moti Jheel website moment + surprise kiss, jhula/run/chamat, bench kiss, Rawatpur Dominos + mart, metro breakdown and farewell) plus 4 key moments and the closing line.
+- **Files Created / Modified:** `data.js` (March call now passes the complete verbatim story — all paragraphs incl. bench/Rawatpur sections, closing line as final paragraph — plus a `keyMoments` override after the June override block with the user's 4 moments verbatim), `PROJECT_STATE.md`, `TEAM_MEMORY.md`.
+- **Key Contracts / Decisions Locked:** March story/moments render only inside the Story sheet (stage stays photo-only); wording preserved exactly as supplied.
+- **Handoff Notes:** Verified ESM syntax ✅, logic test ✅ (Mar story start + Rawatpur paragraph + 4 moments asserted), committed + pushed. Hard-refresh → March → Story: the full first-meet story reads in paragraphs, moments list below it.
+
 ## 2026-12-25 — scrum-master (fix: pickBgSrc regression broke all month reveals on live)
 
 - **User Request Handled:** "website mei kuch dikh raha na next ho raha na photos khul raha na date na story aur na bg image dikh raha hai vercel pr already deployed hai" — on the Vercel deployment the stage was blank: no Next, no photos, no dates/story, no bg.
