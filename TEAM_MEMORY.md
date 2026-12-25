@@ -406,6 +406,13 @@
 - **Key Contracts / Decisions Locked:** March story/moments render only inside the Story sheet (stage stays photo-only); wording preserved exactly as supplied.
 - **Handoff Notes:** Verified ESM syntax ✅, logic test ✅ (Mar story start + Rawatpur paragraph + 4 moments asserted), committed + pushed. Hard-refresh → March → Story: the full first-meet story reads in paragraphs, moments list below it.
 
+## 2026-12-25 — scrum-master (April story added from user's text)
+
+- **User Request Handled:** User supplied April's story (birthday trip cancelled due to puja, website made from distance; 1 April night missed-the-midnight-wish anger, morning hurt/silence, temple, guilt for making her cry on her birthday, then the photo that made him cry — "mai bht lucky manta aapke hone se meri life mei").
+- **Files Created / Modified:** `data.js` (April `month()` call now passes the verbatim two-paragraph story as `storyText`; theme/layout untouched), `PROJECT_STATE.md`, `TEAM_MEMORY.md`.
+- **Key Contracts / Decisions Locked:** April story renders only in the Story sheet with pre-line paragraphs; wording preserved exactly as supplied.
+- **Handoff Notes:** Verified ESM syntax ✅, logic test ✅ (Apr story asserted), committed + pushed. Hard-refresh → April → Story: both paragraphs show, waiting placeholder gone for April. May–Dec stories still await user text.
+
 ## 2026-12-25 — scrum-master (fix: pickBgSrc regression broke all month reveals on live)
 
 - **User Request Handled:** "website mei kuch dikh raha na next ho raha na photos khul raha na date na story aur na bg image dikh raha hai vercel pr already deployed hai" — on the Vercel deployment the stage was blank: no Next, no photos, no dates/story, no bg.
