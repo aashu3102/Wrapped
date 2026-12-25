@@ -73,7 +73,7 @@
 
     /* MONTH BY MONTH — EDIT EACH MONTH BELOW */
     months: [
-      month("jan", "January"),
+      month("jan", "January", "jpg", undefined, 0, "Tumhare sath mil to nahi paya tha but itne dur hote hue bhi ham log kitna memories banaye thee bacheeee teri snaps teri smile teri eyes all i love and especially you jaan bht jyada\n\nhamari video calls late evening calls endless talks i cherish all them kash teri pass ho pata to nya saal tere sath mana pata"),
       month("feb", "February"),
       month("mar", "March", "jpg", undefined, 1),
       month("apr", "April", "png"),

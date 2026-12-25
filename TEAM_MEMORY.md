@@ -385,6 +385,13 @@
 - **Key Contracts / Decisions Locked:** Stories live ONLY in the Story sheet (stage stays photo-only); formatting = pre-line paragraphs at line-height 1.75. No visible change until real texts are supplied.
 - **Handoff Notes:** Verified ESM syntax ✅, logic test ✅. Next step is the user's: paste each month's story text (Jan–Dec, paragraphs separated by blank lines) and it will be wired into `data.js` month calls + pushed live. Until then every Story sheet correctly shows the waiting placeholder line.
 
+## 2026-12-25 — scrum-master (January story added from user's text)
+
+- **User Request Handled:** User supplied January's story ("Tumhare sath mil to nahi paya tha but itne dur hote hue bhi ham log kitna memories banaye thee bacheeee teri snaps teri smile teri eyes all i love and especially you jaan bht jyada / hamari video calls late evening calls endless talks i cherish all them kash teri pass ho pata to nya saal tere sath mana pata") for the Story drawer.
+- **Files Created / Modified:** `data.js` (January `month()` call now passes the verbatim story as the new `storyText` argument, split into two paragraphs via `\n\n`), `PROJECT_STATE.md`, `TEAM_MEMORY.md`.
+- **Key Contracts / Decisions Locked:** Story text is the user's words verbatim (spelling/punctuation preserved); it renders only inside the Story sheet with `pre-line` paragraph breaks. Remaining months' stories still await user text — placeholders unchanged there.
+- **Handoff Notes:** Verified ESM syntax ✅, logic test ✅ (Jan story asserted), committed + pushed (Pages rebuild verified live). Hard-refresh → January → top-row Story: the two-paragraph letter shows under the title with the waiting line gone for January.
+
 ## 2026-12-25 — scrum-master (fix: pickBgSrc regression broke all month reveals on live)
 
 - **User Request Handled:** "website mei kuch dikh raha na next ho raha na photos khul raha na date na story aur na bg image dikh raha hai vercel pr already deployed hai" — on the Vercel deployment the stage was blank: no Next, no photos, no dates/story, no bg.
