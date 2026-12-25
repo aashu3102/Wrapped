@@ -29,14 +29,14 @@
     jul: "🌧️", aug: "🌇", sep: "🍃", oct: "🎬", nov: "🕯️", dec: "✨"
   };
 
-  function month(id, label, bgExt, photoCount, daysTogether) {
+  function month(id, label, bgExt, photoCount, daysTogether, storyText) {
     return {
       id: id,
       label: label,
       title: label,
       icon: MONTH_ICONS[id] || "",
       daysTogether: daysTogether || 0, /* EDIT: days you spent together this month */
-      story: "",            /* EDIT: short story for this month */
+      story: storyText || "", /* EDIT: this month's story (Story sheet only; \n\n for paragraphs) */
       romanticLine: "",     /* EDIT: one romantic line for this month */
       keyMoments: [],       /* EDIT: e.g. ["", ""] */
       photos: slots(id, photoCount),

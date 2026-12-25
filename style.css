@@ -665,6 +665,7 @@ input:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .story-sheet-text {
   font-family: var(--font-display); font-style: italic;
   font-size: 1.15rem; line-height: 1.75; margin-top: 1.25rem;
+  white-space: pre-line;
 }
 .story-sheet-romantic {
   font-family: var(--font-display); font-style: italic;

@@ -378,6 +378,13 @@
 - **Key Contracts / Decisions Locked:** **Lightbox first paint is always the cached thumb; medium arrives next and original last — the photo is visibly complete within ~1 tap-second on broadband, full quality follows automatically.** Originals remain the quality source; thumbs/mediums are derived derivatives (regenerate if originals are replaced).
 - **Handoff Notes:** Verified local CDP ✅ (drawer 6/6, rapid queue to Mar, lightbox medium stage, zero exceptions); committed `e3fc719` + pushed ✅; Pages `built` ✅; live CDP re-test ✅ (drawer 6/6 loaded, lightbox on medium stage, screenshot shows March photo sharp full-frame). Phone test: hard-refresh live URL → Photos drawer grids appear instantly, tap any photo — photo is there immediately and sharpens to full quality within a couple of seconds.
 
+## 2026-12-25 — scrum-master (month stories prep: paragraph rendering ready, awaiting texts)
+
+- **User Request Handled:** Prompt asked to replace every month's placeholder story with the provided exact texts — but the prompt arrived with literal `[Paste <Month> story here]` placeholders and no actual story writing. Per content-integrity rule, no stories were invented.
+- **Files Created / Modified:** `style.css` (`.story-sheet-text` gains `white-space: pre-line` so `\n\n` paragraphs render cleanly inside the scrolling sheet), `data.js` (`month()` accepts an optional `storyText` param wired to `story`, default `""` — future story adds are one argument per month call), `TEAM_MEMORY.md`. Story sheet already renders via `textContent` (safe), scrolls internally (`overflow-y: auto` panel), tone-matched via copied theme vars.
+- **Key Contracts / Decisions Locked:** Stories live ONLY in the Story sheet (stage stays photo-only); formatting = pre-line paragraphs at line-height 1.75. No visible change until real texts are supplied.
+- **Handoff Notes:** Verified ESM syntax ✅, logic test ✅. Next step is the user's: paste each month's story text (Jan–Dec, paragraphs separated by blank lines) and it will be wired into `data.js` month calls + pushed live. Until then every Story sheet correctly shows the waiting placeholder line.
+
 ## 2026-12-25 — scrum-master (fix: pickBgSrc regression broke all month reveals on live)
 
 - **User Request Handled:** "website mei kuch dikh raha na next ho raha na photos khul raha na date na story aur na bg image dikh raha hai vercel pr already deployed hai" — on the Vercel deployment the stage was blank: no Next, no photos, no dates/story, no bg.
