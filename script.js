@@ -386,6 +386,10 @@ import { WRAPPED_DATA, computeTotalDays, validateWrappedData } from "./data.js";
   }
   /* Candidate discovery: preferred variant, then bgSrc, then any extension
      (jpg/png/webp/jpeg/svg) for either stem already configured. */
+  function pickBgSrc(monthData) {
+    var preferred = bgMq.matches ? monthData.bgMobileSrc : monthData.bgDesktopSrc;
+    return preferred || monthData.bgSrc || "";
+  }
   function bgCandidates(monthData) {
     var preferred = bgMq.matches ? monthData.bgMobileSrc : monthData.bgDesktopSrc;
     var list = [];
