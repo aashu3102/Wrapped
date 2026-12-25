@@ -518,12 +518,17 @@ import { WRAPPED_DATA, computeTotalDays, validateWrappedData } from "./data.js";
     return m && Array.isArray(m.photos) ? m.photos : [];
   }
 
-  var lbShowingThumb = false;
-  function preloadNeighborFull(index) {
+  var lbShowingThumb = false; /* true while thumb/medium is showing instead of full */
+  function mediumSrcFor(fullSrc) {
+    return fullSrc.replace(/\/photos\/([^/]+)\/([^/]+)\.[^.]+$/, "/photos/$1/medium/$2.jpg");
+  }
+  function preloadNeighborMedium(index) {
     var photos = currentPhotos();
     if (index < 0 || index >= photos.length) return;
+    var mediums = months[lbMonth] && months[lbMonth]._mediumPhotos;
     var resolved = months[lbMonth] && months[lbMonth]._resolvedPhotos;
-    var src = (resolved && resolved[index]) || photoEntry(photos[index], months[lbMonth].id, index).src;
+    var src = (mediums && mediums[index]) ||
+      mediumSrcFor((resolved && resolved[index]) || photoEntry(photos[index], months[lbMonth].id, index).src);
     var img = new Image();
     img.decoding = "async";
     img.src = src;
@@ -534,44 +539,65 @@ import { WRAPPED_DATA, computeTotalDays, validateWrappedData } from "./data.js";
     if (lbPhoto < 0 || lbPhoto >= photos.length) return;
     var photo = photoEntry(photos[lbPhoto], months[lbMonth].id, lbPhoto);
     var resolvedPhotos = months[lbMonth]._resolvedPhotos;
+    var mediums = months[lbMonth]._mediumPhotos;
     var fullSrc = (resolvedPhotos && resolvedPhotos[lbPhoto]) || photo.src;
-    var thumbSrc = fullSrc.replace(/\/photos\/([^/]+)\/([^/]+)\.[^.]+$/, "/photos/$1/thumbs/$2.jpg");
+    var mediumSrc = (mediums && mediums[lbPhoto]) || mediumSrcFor(fullSrc);
+    var thumbSrc = mediumSrc.replace("/medium/", "/thumbs/");
     lightboxFallback.hidden = true;
     lightboxImg.hidden = false;
-    /* Instant open: show the cached thumbnail now, swap in full quality when it arrives. */
+    /* Instant open: cached thumbnail now, medium next, full original last. */
     lbShowingThumb = thumbSrc !== fullSrc;
     lightboxImg.src = lbShowingThumb ? thumbSrc : fullSrc;
     lightboxImg.alt = photo.caption || ((months[lbMonth].label || "Month") + " photo " + (lbPhoto + 1));
     lightboxCaption.textContent = photo.caption || "";
     lightboxCounter.textContent = (lbPhoto + 1) + " / " + photos.length;
     if (lbShowingThumb) {
-      var wantedSrc = lightboxImg.src; /* absolute URL as resolved by the browser */
-      var preload = new Image();
-      preload.onload = function () {
-        if (lbShowingThumb && lightboxImg.src === wantedSrc) {
+      var wantedThumb = lightboxImg.src; /* absolute URL as resolved by the browser */
+      var mediumPreload = new Image();
+      mediumPreload.onload = function () {
+        if (lbShowingThumb && lightboxImg.src === wantedThumb) {
+          lightboxImg.src = mediumSrc;
+          var wantedMedium = lightboxImg.src;
+          var fullPreload = new Image();
+          fullPreload.onload = function () {
+            if (lbShowingThumb && lightboxImg.src === wantedMedium) {
+              lightboxImg.src = fullSrc;
+              lbShowingThumb = false;
+            }
+          };
+          fullPreload.onerror = function () { /* keep the medium visible */ };
+          fullPreload.src = fullSrc;
+        }
+      };
+      mediumPreload.onerror = function () {
+        if (lbShowingThumb && lightboxImg.src === wantedThumb) {
           lightboxImg.src = fullSrc;
           lbShowingThumb = false;
         }
       };
-      preload.onerror = function () { /* keep the thumbnail visible */ };
-      preload.src = fullSrc;
+      mediumPreload.src = mediumSrc;
     }
-    preloadNeighborFull(lbPhoto - 1);
-    preloadNeighborFull(lbPhoto + 1);
+    preloadNeighborMedium(lbPhoto - 1);
+    preloadNeighborMedium(lbPhoto + 1);
   }
 
   lightboxImg.addEventListener("error", function () {
-    if (lbShowingThumb) {
-      /* Thumbnail failed: fall back to the full original instead of the placeholder. */
-      lbShowingThumb = false;
-      var photos = currentPhotos();
-      var resolvedPhotos = months[lbMonth] && months[lbMonth]._resolvedPhotos;
-      var fullSrc = (resolvedPhotos && resolvedPhotos[lbPhoto]) ||
-        (photos[lbPhoto] ? photoEntry(photos[lbPhoto], months[lbMonth].id, lbPhoto).src : "");
-      if (fullSrc) { lightboxImg.src = fullSrc; return; }
+    var photos = currentPhotos();
+    var resolvedPhotos = months[lbMonth] && months[lbMonth]._resolvedPhotos;
+    var mediums = months[lbMonth] && months[lbMonth]._mediumPhotos;
+    var fullSrc = (resolvedPhotos && resolvedPhotos[lbPhoto]) ||
+      (photos[lbPhoto] ? photoEntry(photos[lbPhoto], months[lbMonth].id, lbPhoto).src : "");
+    if (lbShowingThumb && lightboxImg.src.indexOf("/thumbs/") !== -1) {
+      var mediumSrc = (mediums && mediums[lbPhoto]) || (fullSrc ? mediumSrcFor(fullSrc) : "");
+      if (mediumSrc) { lightboxImg.src = mediumSrc; return; }
     }
-    var photos2 = currentPhotos();
-    var photo = photos2[lbPhoto] ? photoEntry(photos2[lbPhoto], months[lbMonth].id, lbPhoto) : null;
+    if (lbShowingThumb && lightboxImg.src.indexOf("/medium/") !== -1 && fullSrc) {
+      lbShowingThumb = false;
+      lightboxImg.src = fullSrc;
+      return;
+    }
+    lbShowingThumb = false;
+    var photo = photos[lbPhoto] ? photoEntry(photos[lbPhoto], months[lbMonth].id, lbPhoto) : null;
     lightboxImg.hidden = true;
     lightboxFallback.hidden = false;
     lightboxFallback.textContent = photo
@@ -642,18 +668,21 @@ import { WRAPPED_DATA, computeTotalDays, validateWrappedData } from "./data.js";
     });
   }
 
-  /* Resolve full-size src (ext fallback chain) + a fast thumbnail candidate in parallel. */
+  /* Resolve full-size src (ext fallback chain) + thumb/medium candidates in parallel. */
   function resolvePhotoPair(src) {
+    function probe(path) {
+      return new Promise(function (resolve) {
+        if (path === src) { resolve(null); return; }
+        var probeImg = new Image();
+        probeImg.onload = function () { resolve(path); };
+        probeImg.onerror = function () { resolve(null); };
+        probeImg.src = path;
+      });
+    }
     var thumbSrc = src.replace(/\/photos\/([^/]+)\/([^/]+)\.[^.]+$/, "/photos/$1/thumbs/$2.jpg");
-    var thumbPromise = new Promise(function (resolve) {
-      if (thumbSrc === src) { resolve(null); return; }
-      var probe = new Image();
-      probe.onload = function () { resolve(thumbSrc); };
-      probe.onerror = function () { resolve(null); };
-      probe.src = thumbSrc;
-    });
-    return Promise.all([resolvePhotoSrc(src), thumbPromise]).then(function (results) {
-      return { full: results[0], thumb: results[1] };
+    var mediumSrc = src.replace(/\/photos\/([^/]+)\/([^/]+)\.[^.]+$/, "/photos/$1/medium/$2.jpg");
+    return Promise.all([resolvePhotoSrc(src), probe(thumbSrc), probe(mediumSrc)]).then(function (results) {
+      return { full: results[0], thumb: results[1], medium: results[2] };
     });
   }
 
@@ -711,9 +740,10 @@ import { WRAPPED_DATA, computeTotalDays, validateWrappedData } from "./data.js";
       photosDrawerGrid.appendChild(figure);
     });
     Promise.all(entries.map(function (entry) {
-      return resolvePhotoSrc(entry.photo.src);
-    })).then(function (resolvedSrcs) {
-      monthData._resolvedPhotos = resolvedSrcs;
+      return resolvePhotoPair(entry.photo.src);
+    })).then(function (resolvedPairs) {
+      monthData._resolvedPhotos = resolvedPairs.map(function (pair) { return pair.full; });
+      monthData._mediumPhotos = resolvedPairs.map(function (pair) { return pair.medium; });
     });
   }
 
@@ -1120,6 +1150,16 @@ import { WRAPPED_DATA, computeTotalDays, validateWrappedData } from "./data.js";
           thumbImg.src = thumb;
         });
       }
+      /* Warm this month's mediums shortly after entry so lightbox taps are instant. */
+      setTimeout(function () {
+        var currentPhotos = Array.isArray(months[target].photos) ? months[target].photos : [];
+        currentPhotos.slice(0, 8).forEach(function (rawPhoto, i) {
+          var mediumImg = new Image();
+          mediumImg.decoding = "async";
+          mediumImg.src = photoEntry(rawPhoto, months[target].id, i).src
+            .replace(/\/photos\/([^/]+)\/([^/]+)\.[^.]+$/, "/photos/$1/medium/$2.jpg");
+        });
+      }, 1500);
       $("progress-label").textContent = (target + 1) + " / 12";
       var headerPhotosBtn = $("month-photos-btn");
       if (headerPhotosBtn) {
