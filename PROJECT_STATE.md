@@ -56,7 +56,7 @@
 - [x] `audio/song.mp3` — present (copied 2026-12-24 from `Desktop\wrapped\audio\Ranjha(KoshalWorld.Com).mp3`, 4,044,091 bytes; server returns 200 `audio/mpeg`)
 - [x] `images/photos/<month>/1…N` (6 per month; may 12, aug/sep 18 — 102 slots total; jun restored to 6) + `images/bg/<month>/bg.jpg` (apr `bg.png`) — both wired 2026-12-25: user's Desktop\wrapped photos copied in canonical `1…N` order (originals untouched; Jan HEIC converted to JPG via ffmpeg); June photos emptied 2026-12-25, then bg+audio restored, then all 6 photos restored same day from wrapped source (days back to 1); drawer/lightbox use `object-fit: contain` so photos always show in full, nothing cropped
 - [x] `data.js` days filled 2026-12-25: jan 0, feb 0, mar 1, apr 0, may 2, jun 1, jul 1, aug 3, sep 3, oct 1, nov 1, dec 0 (total 13; Days button always shows `Days · N`, drawer copy placeholder-free)
-- [ ] Fill `data.js`: per-month `romanticLine`, `keyMoments`, photo captions; stories partially filled (Jan done 2026-12-25 verbatim from user, Feb–Dec pending — no fake content written)
+- [ ] Fill `data.js`: per-month `romanticLine`, `keyMoments`, photo captions; stories partially filled (Jan + Feb done verbatim from user 2026-12-25, Mar–Dec pending — no fake content written)
 - [x] `data.js` vault question + answer set 2026-12-25 ("If i asked You What my Heart secretly wishes…" → `Marry you`, hint set); secretMessage text still placeholder — awaiting user's message text
 
 ## Open defects / known notes
