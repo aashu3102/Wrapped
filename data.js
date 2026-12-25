@@ -45,8 +45,8 @@
          Optional bgMobileSrc/bgDesktopSrc overrides ("" = use bgSrc).
          bgTone: "light" | "dark" | "auto" (auto = sampled, fallback by month). */
       bgSrc: "./images/bg/" + id + "/bg." + (bgExt || "jpg"),
-      bgMobileSrc: "",
-      bgDesktopSrc: "",
+      bgMobileSrc: "./images/bg/" + id + "/bg-mobile.jpg",
+      bgDesktopSrc: "./images/bg/" + id + "/bg-desktop.jpg",
       bgTone: "auto",
       bgFocal: "center", /* optional object-position override, e.g. "top", "50% 25%", "bottom" */
       milestoneNote: "", /* EDIT (optional): one-line milestone shown in the Days drawer */

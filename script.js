@@ -603,6 +603,21 @@ import { WRAPPED_DATA, computeTotalDays, validateWrappedData } from "./data.js";
     });
   }
 
+  /* Resolve full-size src (ext fallback chain) + a fast thumbnail candidate in parallel. */
+  function resolvePhotoPair(src) {
+    var thumbSrc = src.replace(/\/photos\/([^/]+)\/([^/]+)\.[^.]+$/, "/photos/$1/thumbs/$2.jpg");
+    var thumbPromise = new Promise(function (resolve) {
+      if (thumbSrc === src) { resolve(null); return; }
+      var probe = new Image();
+      probe.onload = function () { resolve(thumbSrc); };
+      probe.onerror = function () { resolve(null); };
+      probe.src = thumbSrc;
+    });
+    return Promise.all([resolvePhotoSrc(src), thumbPromise]).then(function (results) {
+      return { full: results[0], thumb: results[1] };
+    });
+  }
+
   function openPhotosDrawer(monthIndex, trigger) {
     var monthData = months[monthIndex];
     if (!monthData || !photosDrawer) return;
@@ -627,11 +642,12 @@ import { WRAPPED_DATA, computeTotalDays, validateWrappedData } from "./data.js";
       return { photo: photoEntry(rawPhoto, monthData.id, photoIndex), photoIndex: photoIndex };
     });
     Promise.all(entries.map(function (entry) {
-      return resolvePhotoSrc(entry.photo.src);
-    })).then(function (resolvedSrcs) {
-      monthData._resolvedPhotos = resolvedSrcs;
+      return resolvePhotoPair(entry.photo.src);
+    })).then(function (resolvedPairs) {
+      /* Lightbox always opens the full-resolution originals. */
+      monthData._resolvedPhotos = resolvedPairs.map(function (pair) { return pair.full; });
       entries.forEach(function (entry, i) {
-        var photo = { src: resolvedSrcs[i], caption: entry.photo.caption };
+        var photo = { src: resolvedPairs[i].thumb || resolvedPairs[i].full, caption: entry.photo.caption };
         var photoIndex = entry.photoIndex;
         var figure = el("figure", "month-gallery-slot drawer-slot");
         figure.setAttribute("data-fallback", "Add photo: " + photo.src);
@@ -1039,6 +1055,15 @@ import { WRAPPED_DATA, computeTotalDays, validateWrappedData } from "./data.js";
       screenWrapped.setAttribute("data-month", months[target].id || "");
       initMonthBg(slideEls[target], months[target]);
       switchMonthAudio(months[target]);
+      /* Warm the next month's bg so the following page-turn is instant. */
+      if (target < 11) {
+        var nextBgSrc = pickBgSrc(months[target + 1]);
+        if (nextBgSrc) {
+          var prefetchImg = new Image();
+          prefetchImg.decoding = "async";
+          prefetchImg.src = nextBgSrc;
+        }
+      }
       $("progress-label").textContent = (target + 1) + " / 12";
       var headerPhotosBtn = $("month-photos-btn");
       if (headerPhotosBtn) {

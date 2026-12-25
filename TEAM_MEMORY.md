@@ -355,7 +355,14 @@
 - **User Request Handled:** "days 0 dikha raha usko 1 karo" — June was showing Days · 0; set it back to 1.
 - **Files Created / Modified:** `data.js` (June override `daysTogether` 0 → 1; total back to 13), `PROJECT_STATE.md`, `TEAM_MEMORY.md`. No script/CSS change — button label, Days drawer numeral, and singular copy already derive from the value.
 - **Key Contracts / Decisions Locked:** June days = 1 again (its pre-blank value); `computeTotalDays` = 13.
-- **Handoff Notes:** Verified ESM syntax ✅, logic test ✅ (June asserted at 1, total 13), live data.js serves `junMonth.daysTogether = 1` ✅. Hard-refresh → June pill reads `Days · 1`, drawer shows big `1` + "1 day together". If June's date should go back to 1 (its pre-blank value), say the word and it's a one-line change.
+- **Handoff Notes:** Verified ESM syntax ✅, logic test ✅ (June asserted at 1, total 13), live data.js serves `junMonth.daysTogether = 1` ✅. Hard-refresh → June pill reads `Days · 1`, drawer shows big `1` + "1 day together".
+
+## 2026-12-25 — scrum-master (phone performance: thumbnails, bg variants, prefetch)
+
+- **User Request Handled:** "phone mei website slow load ho raha like photos late se khul rhi aur month jan k baad uske baad bht jyada late se aaraha to mai chahta tum website smooth kro 1 tap openend" — phone loads slowly, photos open late, months after January feel laggy; make it smooth, one-tap open.
+- **Files Created / Modified:** Generated `images/photos/<month>/thumbs/<n>.jpg` for all 102 photos (640px, q3, ~50x smaller via ffmpeg) and `images/bg/<month>/bg-mobile.jpg` (≤900px) + `bg-desktop.jpg` (≤1600px) for all 12 months (Apr PNG 2.6MB → 271KB mobile); `script.js` drawer now resolves a {full, thumb} pair per photo (thumbs load instantly, lightbox still opens full originals from the resolved cache) and prefetches the next month's bg on entry; `data.js` bg variants restored as defaults (mobile/desktop paths, bgSrc fallback intact); `index.html` home audio `preload="none"`; `PROJECT_STATE.md`, `TEAM_MEMORY.md`.
+- **Key Contracts / Decisions Locked:** **Drawer thumbnails are derived derivatives — originals remain the lightbox quality source and the drop-in replacement rule (overwrite numbered original).** Bg variant selection reuses the existing matchMedia engine; missing variants fall back to `bgSrc` then extension discovery, so deleting derivatives later degrades gracefully to full-size loads.
+- **Handoff Notes:** Verified ESM syntax ✅, logic test ✅ (variant paths asserted), local 8091: jan thumb 200 @196KB (vs 1.9MB original), bg-mobile 200 ✅, committed + pushed to GitHub Pages (build verified live). User test on phone: hard-refresh the live URL — January opens instantly (no song preload), month switches feel immediate (next bg prefetched), Photos drawer thumbnails appear at once and only the tapped photo loads full-size in the lightbox. If June's date should go back to 1 (its pre-blank value), say the word and it's a one-line change.
 
 ## 2026-12-25 — scrum-master (June duplicate removed from website, count 6 → 5)
 
