@@ -1,0 +1,819 @@
+/* =====================================================================
+   YEAR WRAPPED — warm editorial design system.
+   No neon. No glassmorphism. No heavy shadows.
+   ===================================================================== */
+:root {
+  --bg: #faf6ef;
+  --surface: #fffdf7;
+  --ink: #2b2118;
+  --ink-muted: #7a6a58;
+  --accent: #9a4a2b;
+  --accent-ink: #ffffff;
+  --border: #e4d6c2;
+  --font-display: Georgia, "Iowan Old Style", "Times New Roman", serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --ease-editorial: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-book: cubic-bezier(0.32, 0.08, 0.24, 1);
+  --radius: 18px;
+  --column: 720px;
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 { font-family: var(--font-display); font-weight: 500; margin: 0; }
+p { margin: 0; }
+button { font-family: inherit; cursor: pointer; }
+button:focus-visible,
+input:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+/* ---------- screens ---------- */
+/* Page-turn perspective lives in the transform itself (perspective()), so
+   fixed bg layers stay viewport-fixed — no containing-block traps. */
+#app { overflow-x: clip; }
+.screen { min-height: 100vh; min-height: 100dvh; }
+.screen[hidden],
+[hidden] { display: none !important; }
+
+.eyebrow {
+  font-size: 0.78rem; letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--accent); font-weight: 600; margin: 0 0 1rem;
+}
+
+/* ---------- single audio pill (top-right) ---------- */
+.audio-controls {
+  position: fixed; top: 14px; right: 14px; z-index: 60;
+}
+.audio-toggle {
+  display: inline-flex; align-items: center; gap: 0.5rem; white-space: nowrap;
+  background: var(--nav-bg, #230b12); color: var(--nav-ink, #fbf3ee);
+  border: 1px solid var(--nav-border, rgba(244, 214, 198, 0.28)); border-radius: 999px;
+  padding: 0.5rem 0.95rem; font-size: 0.85rem; font-weight: 600; letter-spacing: 0.02em;
+}
+/* Hidden crossfade partner player (never rendered, always playable). */
+.bg-audio-spare { position: absolute; width: 0; height: 0; overflow: hidden; }
+.audio-dot { width: 8px; height: 8px; border-radius: 50%; background: #a97e8c; flex: 0 0 auto; }
+.audio-toggle.is-playing .audio-dot { background: #e4be96; animation: audioPulse 1.6s ease-in-out infinite; }
+@keyframes audioPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+.audio-toggle.is-unavailable { color: rgba(251, 243, 238, 0.5); }
+
+/* ---------- home / velvet crimson & champagne gold cover (scoped to #screen-home only) ---------- */
+/* Full-bleed deep velvet burgundy/noir with a gentle breathing radial warmth. Zero glow. */
+#screen-home {
+  display: flex; align-items: center; justify-content: center;
+  padding: 4.5rem 1.25rem 2.5rem;
+  position: relative;
+  background-color: #14070a;
+  background-image:
+    radial-gradient(90% 70% at 50% 38%, rgba(122, 32, 52, 0.38), transparent 65%),
+    radial-gradient(120% 100% at 50% 110%, rgba(35, 11, 18, 0.9), transparent 60%),
+    radial-gradient(140% 120% at 50% 0%, #230b12, #14070a 70%);
+  background-size: 170% 170%, 170% 170%, 100% 100%;
+  animation: coverBreath 24s ease-in-out infinite alternate;
+}
+@keyframes coverBreath {
+  from { background-position: 0% 0%, 50% 100%, 50% 0%; }
+  to { background-position: 50% 18%, 50% 82%, 50% 0%; }
+}
+/* Centerpiece column sits directly on the velvet — no plate box, no frame lines. */
+.home-inner {
+  text-align: center; position: relative; z-index: 1;
+  width: min(720px, 100%);
+  color: #fbf3ee;
+}
+.home-title {
+  font-size: clamp(3rem, 13vw, 5.6rem); line-height: 1.02; letter-spacing: -0.01em;
+}
+#screen-home .home-title {
+  color: #fbf3ee; letter-spacing: 0.01em;
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.4);
+}
+.title-accent { font-style: italic; color: #e4be96; }
+.home-note { margin: 1.6rem auto 0; max-width: 62ch; }
+#screen-home .home-note {
+  color: rgba(251, 243, 238, 0.78);
+  font-family: var(--font-display); font-style: italic;
+  font-size: clamp(1rem, 2.6vw, 1.2rem); line-height: 1.7;
+}
+@media (max-width: 480px) {
+  #screen-home .home-note { line-height: 1.6; }
+}
+/* Crimson-gold editorial CTA; hover/active shift only. */
+#screen-home .cta-button {
+  max-width: 100%; margin-top: 2.1rem;
+  background: #5f0f1e; color: #fbf3ee;
+  border: 1px solid rgba(228, 190, 150, 0.55); border-radius: 999px;
+  letter-spacing: 0.02em; font-weight: 700;
+}
+#screen-home .cta-button:hover { background: #711527; transform: translateY(-1px); }
+#screen-home .cta-button:active { transform: translateY(1px); }
+.cta-arrow { margin-left: 0.45em; transition: margin-left 0.25s var(--ease-editorial); }
+#screen-home .cta-button:hover .cta-arrow { margin-left: 0.7em; }
+/* Short viewports (e.g. 1280x720): tighten the centerpiece so the cover fits one screen. */
+@media (max-height: 780px) {
+  #screen-home .home-title { font-size: clamp(2.4rem, 9vw, 3.4rem); }
+  .home-note { margin-top: 1.8rem; }
+  #screen-home .cta-button { margin-top: 1.5rem; }
+}
+
+.cta-button {
+  background: var(--accent); color: var(--accent-ink);
+  border: 1px solid var(--accent); border-radius: 999px;
+  padding: 0.95rem 1.9rem; font-size: 1rem; font-weight: 600;
+  transition: transform 0.25s var(--ease-editorial), background 0.25s var(--ease-editorial);
+}
+.cta-button:hover { transform: translateY(-2px); }
+.cta-button:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+
+/* ---------- wrapped / month slides — 12 distinct month themes ---------- */
+/* Stage carries the active month's tokens (stamped by script.js data-month);
+   slides, progress bar, and Back/Next pills all consume them. */
+#screen-wrapped {
+  display: flex; flex-direction: column;
+  --m-bg: var(--bg); --m-ink: var(--ink); --m-accent: var(--accent);
+  --m-on-accent: var(--accent-ink); --m-surface: var(--surface);
+  --m-border: var(--border); --m-muted: var(--ink-muted);
+  --nav-bg: var(--surface); --nav-ink: var(--ink); --nav-border: var(--border);
+  background: var(--m-bg); color: var(--m-ink);
+  transition: background-color 380ms var(--ease-book), color 380ms var(--ease-book);
+}
+#screen-wrapped[data-month="jan"] { --m-bg:#0b192c; --m-ink:#eef6ff; --m-accent:#7dd3fc; --m-on-accent:#082233; --m-surface:#12263f; --m-border:rgba(238,246,255,.16); --m-muted:rgba(238,246,255,.62); --nav-bg:#12263f; --nav-ink:#eef6ff; --nav-border:rgba(238,246,255,.3); }
+#screen-wrapped[data-month="feb"] { --m-bg:#240b19; --m-ink:#fff1f7; --m-accent:#f472b6; --m-on-accent:#3a0c1d; --m-surface:#331122; --m-border:rgba(255,241,247,.16); --m-muted:rgba(255,241,247,.62); --nav-bg:#331122; --nav-ink:#fff1f7; --nav-border:rgba(255,241,247,.3); }
+#screen-wrapped[data-month="mar"] { --m-bg:#eef5e8; --m-ink:#172b18; --m-accent:#4b8f56; --m-on-accent:#f2f8ee; --m-surface:#f8fbf2; --m-border:rgba(23,43,24,.16); --m-muted:rgba(23,43,24,.62); --nav-bg:#f8fbf2; --nav-ink:#172b18; --nav-border:rgba(23,43,24,.3); }
+#screen-wrapped[data-month="apr"] { --m-bg:#fff0e2; --m-ink:#2f160a; --m-accent:#e86a2c; --m-on-accent:#fff3e6; --m-surface:#fff7ee; --m-border:rgba(47,22,10,.16); --m-muted:rgba(47,22,10,.62); --nav-bg:#fff7ee; --nav-ink:#2f160a; --nav-border:rgba(47,22,10,.3); }
+#screen-wrapped[data-month="may"] { --m-bg:#1f1608; --m-ink:#fffbeb; --m-accent:#fbbf24; --m-on-accent:#2a1c04; --m-surface:#2c2009; --m-border:rgba(255,251,235,.16); --m-muted:rgba(255,251,235,.62); --nav-bg:#2c2009; --nav-ink:#fffbeb; --nav-border:rgba(255,251,235,.3); }
+#screen-wrapped[data-month="jun"] { --m-bg:#072426; --m-ink:#ecfeff; --m-accent:#2dd4bf; --m-on-accent:#04272b; --m-surface:#0b3336; --m-border:rgba(236,254,255,.16); --m-muted:rgba(236,254,255,.62); --nav-bg:#0b3336; --nav-ink:#ecfeff; --nav-border:rgba(236,254,255,.3); }
+#screen-wrapped[data-month="jul"] { --m-bg:#141026; --m-ink:#f5f3ff; --m-accent:#a78bfa; --m-on-accent:#170d33; --m-surface:#1e1738; --m-border:rgba(245,243,255,.16); --m-muted:rgba(245,243,255,.62); --nav-bg:#1e1738; --nav-ink:#f5f3ff; --nav-border:rgba(245,243,255,.3); }
+#screen-wrapped[data-month="aug"] { --m-bg:#29100e; --m-ink:#fff5f3; --m-accent:#fb7185; --m-on-accent:#33100e; --m-surface:#3a1713; --m-border:rgba(255,245,243,.16); --m-muted:rgba(255,245,243,.62); --nav-bg:#3a1713; --nav-ink:#fff5f3; --nav-border:rgba(255,245,243,.3); }
+#screen-wrapped[data-month="sep"] { --m-bg:#112118; --m-ink:#f0fdf4; --m-accent:#4ade80; --m-on-accent:#0f2a1a; --m-surface:#1a3527; --m-border:rgba(240,253,244,.16); --m-muted:rgba(240,253,244,.62); --nav-bg:#1a3527; --nav-ink:#f0fdf4; --nav-border:rgba(240,253,244,.3); }
+#screen-wrapped[data-month="oct"] { --m-bg:#1f070c; --m-ink:#fff1f2; --m-accent:#fb7185; --m-on-accent:#330711; --m-surface:#2c0d13; --m-border:rgba(255,241,242,.18); --m-muted:rgba(255,241,242,.62); --nav-bg:#2c0d13; --nav-ink:#fff1f2; --nav-border:rgba(255,241,242,.3); }
+#screen-wrapped[data-month="nov"] { --m-bg:#dfe6ed; --m-ink:#111822; --m-accent:#2563eb; --m-on-accent:#ffffff; --m-surface:#eef2f6; --m-border:rgba(17,24,34,.16); --m-muted:rgba(17,24,34,.62); --nav-bg:#eef2f6; --nav-ink:#111822; --nav-border:rgba(17,24,34,.3); }
+#screen-wrapped[data-month="dec"] { --m-bg:#0d1024; --m-ink:#fefce8; --m-accent:#facc15; --m-on-accent:#2a2003; --m-surface:#171a36; --m-border:rgba(250,204,21,.3); --m-muted:rgba(254,252,232,.62); --nav-bg:#171a36; --nav-ink:#fefce8; --nav-border:rgba(250,204,21,.4); }
+/* Single-row top controls floating over the photo — no strip box, no bar. */
+.wrapped-header {
+  position: absolute; top: 0; left: 0; right: 0; z-index: 30;
+  display: flex; justify-content: space-between; align-items: center; gap: 0.75rem;
+  padding: 0.85rem 9.5rem 0.5rem 1.25rem; /* right space reserved for the fixed Playing pill */
+  pointer-events: none;
+}
+.top-actions {
+  display: flex; gap: 0.5rem; align-items: center; pointer-events: auto;
+  min-width: 0; overflow-x: auto; scrollbar-width: none;
+}
+.top-actions::-webkit-scrollbar { display: none; }
+.top-action-btn {
+  white-space: nowrap;
+  background: var(--nav-bg, var(--m-surface)); color: var(--nav-ink, var(--m-ink));
+  border: 1px solid var(--nav-border, var(--m-border)); border-radius: 999px;
+  padding: 0.45rem 0.95rem; font-size: 0.85rem; font-weight: 700;
+}
+.progress-label {
+  flex: 0 0 auto;
+  margin: 0; font-size: 0.8rem; letter-spacing: 0.18em; white-space: nowrap;
+  text-transform: uppercase; color: var(--stage-ink, var(--nav-ink, var(--m-ink))); font-weight: 700;
+}
+@media (max-width: 480px) {
+  .wrapped-header { padding: 0.7rem 8rem 0.5rem 0.75rem; gap: 0.4rem; }
+  .top-actions { gap: 0.4rem; }
+  .top-action-btn { padding: 0.4rem 0.65rem; font-size: 0.78rem; }
+  .audio-toggle { padding: 0.4rem 0.65rem; font-size: 0.78rem; }
+  .progress-label { font-size: 0.72rem; }
+}
+#screen-wrapped { position: relative; }
+
+.slides { flex: 1; position: relative; }
+.month-slide { display: none; max-width: var(--column); margin: 0 auto; width: 100%; min-height: 100dvh; overflow-x: hidden; padding: 2.25rem 1.25rem 1rem; color: var(--m-ink); }
+.month-slide.is-active { display: block; }
+#screen-wrapped .month-slide .eyebrow { color: var(--m-accent); }
+/* Shared stage backdrop layer: per-month ::before worlds sit behind content, never intercept taps. */
+.month-slide { position: relative; }
+.month-slide::before {
+  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+}
+.month-slide > * { position: relative; z-index: 1; }
+.month-emoji { font-style: normal; }
+/* Responsive month background: full-bleed layer + soft readability scrim (no added borders/lines). */
+.month-slide .month-bg-layer {
+  position: fixed; inset: 0; width: 100vw; height: 100dvh;
+  z-index: 0; overflow: hidden; pointer-events: none;
+  opacity: 0; transition: opacity 600ms var(--ease-editorial);
+}
+/* Scoped to the active slide only — inactive slides never leak their layer. */
+.month-slide:not(.is-active) .month-bg-layer { display: none; }
+.month-slide .month-bg-layer.is-ready { opacity: 1; }
+.month-bg-img {
+  display: block; width: 100%; height: 100%;
+  object-fit: cover; object-position: var(--bg-focal, center center);
+}
+.month-slide .month-bg-layer::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+}
+.month-slide[data-bg-tone="dark"] { --bg-scrim: rgba(10, 8, 10, 0.52); }
+.month-slide[data-bg-tone="light"] { --bg-scrim: rgba(255, 251, 245, 0.48); }
+.month-slide .month-bg-layer::after {
+  /* Edge-only scrim: centre of the photo stays crisp and unblurred. */
+  background: linear-gradient(
+    to bottom,
+    var(--bg-scrim, rgba(10, 8, 10, 0.45)) 0%,
+    transparent 32%,
+    transparent 68%,
+    var(--bg-scrim, rgba(10, 8, 10, 0.45)) 100%
+  );
+}
+@media (min-width: 1280px) {
+  .month-slide .month-bg-layer::after { box-shadow: inset 0 0 120px rgba(0, 0, 0, 0.35); }
+}
+/* Tone ink remap for the 10 editable months; Apr/Nov keep original ink. */
+.month-slide:not([data-month="apr"]):not([data-month="nov"])[data-bg-tone="dark"] {
+  --m-ink: var(--stage-ink, #fff8f1); --m-muted: rgba(255, 248, 241, 0.7);
+  --month-ink: var(--stage-ink, #fff8f1); --month-muted: rgba(255, 248, 241, 0.7);
+  --stage-scrim: var(--bg-scrim);
+  --btn-bg: #fff8f1; --btn-ink: #201a17;
+}
+.month-slide:not([data-month="apr"]):not([data-month="nov"])[data-bg-tone="light"] {
+  --m-ink: var(--stage-ink, #201a17); --m-muted: rgba(32, 26, 23, 0.68);
+  --month-ink: var(--stage-ink, #201a17); --month-muted: rgba(32, 26, 23, 0.68);
+  --stage-scrim: var(--bg-scrim);
+  --btn-bg: #201a17; --btn-ink: #fff8f1;
+}
+/* Apr/Nov: scrim + nav contrast only — original theme/layout untouched. */
+#screen-wrapped[data-month="apr"][data-bg-tone="dark"] { --nav-bg: rgba(24, 14, 10, 0.92); --nav-ink: #fff6ef; --nav-border: rgba(255, 246, 239, 0.4); }
+#screen-wrapped[data-month="apr"][data-bg-tone="light"] { --nav-bg: rgba(255, 247, 238, 0.92); --nav-ink: #2f160a; --nav-border: rgba(47, 22, 10, 0.35); }
+#screen-wrapped[data-month="nov"][data-bg-tone="dark"] { --nav-bg: rgba(17, 24, 34, 0.92); --nav-ink: #f8fafc; --nav-border: rgba(255, 255, 255, 0.35); }
+#screen-wrapped[data-month="nov"][data-bg-tone="light"] { --nav-bg: rgba(238, 242, 246, 0.92); --nav-ink: #111822; --nav-border: rgba(17, 24, 34, 0.3); }
+.month-content { position: relative; z-index: 1; }
+/* No invisible padded text box over the photo when drawers are closed. */
+.month-content:empty { display: none; }
+/* Editable months: true full-bleed stage (no box), constrained editorial column inside. */
+.month-slide:is([data-month="jan"], [data-month="feb"], [data-month="mar"], [data-month="apr"], [data-month="may"], [data-month="jun"], [data-month="jul"], [data-month="aug"], [data-month="sep"], [data-month="oct"], [data-month="nov"], [data-month="dec"]) {
+  max-width: none; width: 100%; min-height: 100dvh; margin: 0; padding: 0; overflow: hidden;
+  --btn-bg: var(--m-surface); --btn-ink: var(--m-ink);
+}
+.month-content { width: min(720px, 100%); margin-inline: auto; padding: 4.75rem 1.25rem 2.5rem; }
+.month-layout-editorial-spread .month-content,
+.month-layout-poster-split .month-content,
+.month-layout-split-masthead .month-content,
+.month-layout-left-column .month-content,
+.month-layout-ledger-strip .month-content { width: min(940px, 100%); }
+.month-topbar { display: block; }
+/* Target months: no decorative list dividers. */
+.month-slide:is([data-month="jan"], [data-month="feb"], [data-month="mar"], [data-month="may"], [data-month="jun"], [data-month="jul"], [data-month="sep"], [data-month="oct"], [data-month="dec"]) .month-moments li {
+  border-top: 0;
+}
+/* ---------- keepsake book page-turn transitions (full-page in/out, no sliding) ---------- */
+/* Out: the whole sheet hinges from its spine edge and settles away. */
+.page-turn-out-next,
+.page-turn-out-prev {
+  opacity: 0;
+  position: relative;
+  backface-visibility: hidden;
+  transition: opacity 380ms var(--ease-book), transform 380ms var(--ease-book);
+  pointer-events: none;
+}
+.page-turn-out-next { transform-origin: left center; transform: perspective(1800px) rotateY(-10deg) scale(0.985); }
+.page-turn-out-prev { transform-origin: right center; transform: perspective(1800px) rotateY(10deg) scale(0.985); }
+/* Warm crease along the spine edge — a soft gradient fading in (opacity only). */
+.page-turn-out-next::after,
+.page-turn-out-prev::after {
+  content: ""; position: absolute; top: 0; bottom: 0; width: 72px;
+  pointer-events: none; animation: creaseFade 380ms var(--ease-book) both;
+}
+.page-turn-out-next::after { left: 0; background: linear-gradient(to right, rgba(43, 33, 24, 0.10), transparent); }
+.page-turn-out-prev::after { right: 0; background: linear-gradient(to left, rgba(43, 33, 24, 0.10), transparent); }
+@keyframes creaseFade { from { opacity: 0; } to { opacity: 1; } }
+/* In: a fresh sheet beneath the turned page, angled and dimmed, then settling flat. */
+.page-turn-in-next,
+.page-turn-in-prev {
+  opacity: 0;
+  backface-visibility: hidden;
+}
+.page-turn-in-next { transform-origin: left center; transform: perspective(1800px) rotateY(6deg) scale(0.992); }
+.page-turn-in-prev { transform-origin: right center; transform: perspective(1800px) rotateY(-6deg) scale(0.992); }
+.page-turn-in-active {
+  opacity: 1;
+  transform: perspective(1800px) rotateY(0deg) scale(1);
+  transition: opacity 480ms var(--ease-book), transform 480ms var(--ease-book);
+}
+@keyframes pageFadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+/* Subtle staggered fade-up: eyebrow/title -> days -> photo strip -> story -> romantic line */
+.page-turn-in-active .eyebrow,
+.page-turn-in-active .month-title,
+.page-turn-in-active .home-title,
+.page-turn-in-active .vault-title,
+.page-turn-in-active .month-days,
+.page-turn-in-active .month-gallery-label,
+.page-turn-in-active .month-gallery,
+.page-turn-in-active .home-note,
+.page-turn-in-active .month-story,
+.page-turn-in-active .cta-button,
+.page-turn-in-active .month-romantic,
+.page-turn-in-active .month-moments li,
+.page-turn-in-active .vault-question,
+.page-turn-in-active #vault-form {
+  animation: pageFadeUp 440ms var(--ease-editorial) both;
+}
+.page-turn-in-active .month-title,
+.page-turn-in-active .home-title,
+.page-turn-in-active .vault-title { animation-delay: 70ms; }
+.page-turn-in-active .month-days { animation-delay: 140ms; }
+.page-turn-in-active .month-gallery-label,
+.page-turn-in-active .month-gallery,
+.page-turn-in-active .home-note { animation-delay: 210ms; }
+.page-turn-in-active .month-story,
+.page-turn-in-active .cta-button,
+.page-turn-in-active #vault-form { animation-delay: 280ms; }
+.page-turn-in-active .month-romantic,
+.page-turn-in-active .month-moments li { animation-delay: 350ms; }
+.page-turn-in-active .vault-question { animation-delay: 140ms; }
+
+.month-title { font-size: clamp(2.1rem, 8vw, 3.2rem); line-height: 1.1; }
+.month-days { margin-top: 0.6rem; font-size: 0.85rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--m-accent); font-weight: 700; }
+.month-story { margin-top: 1.5rem; font-size: 1.08rem; }
+.month-story.is-empty,
+.month-romantic.is-empty { color: var(--m-muted); font-style: italic; }
+.month-romantic {
+  margin-top: 1.5rem; font-family: var(--font-display); font-style: italic;
+  font-size: 1.35rem; line-height: 1.45; color: var(--m-accent);
+}
+.month-moments { margin: 1.75rem 0 0; padding: 0; list-style: none; }
+.month-moments li {
+  padding: 0.7rem 0; border-top: 1px solid var(--m-border); font-size: 0.98rem;
+}
+.month-moments li::before { content: "—  "; color: var(--m-accent); }
+
+.month-gallery-label { margin-top: 2rem; font-size: 0.8rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--m-muted); font-weight: 600; }
+.month-gallery {
+  display: flex; gap: 14px; margin-top: 0.9rem; padding-bottom: 0.75rem;
+  overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
+}
+.month-gallery-slot {
+  flex: 0 0 min(76%, 320px); scroll-snap-align: start; margin: 0; position: relative;
+}
+.slot-button {
+  display: block; width: 100%; padding: 0; border: 1px solid var(--m-border);
+  border-radius: var(--radius); background: var(--m-surface); overflow: hidden;
+  aspect-ratio: 4 / 5;
+}
+.slot-button img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.slot-caption { margin-top: 0.5rem; font-size: 0.88rem; color: var(--m-muted); }
+.month-gallery-slot.is-missing .slot-button { background: var(--m-surface); border-style: dashed; }
+.month-gallery-slot.is-missing::after {
+  content: attr(data-fallback); position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center; text-align: center;
+  padding: 1.25rem; font-size: 0.85rem; color: var(--m-muted); pointer-events: none;
+}
+.month-gallery-slot.is-missing img { display: none; }
+
+/* ---------- per-month layout rhythms (palette tokens above, structure here) ---------- */
+/* Jan — Polar Cobalt: centred hero column, soft frost horizon glow only (no grid lines). */
+.month-slide[data-month="jan"] { text-align: center; }
+.month-slide[data-month="jan"]::before {
+  background-image: radial-gradient(65% 32% at 50% 82%, rgba(125, 211, 252, 0.16), transparent 70%);
+  background-size: 170% 170%;
+  animation: janMist 18s ease-in-out infinite alternate;
+}
+@keyframes janMist {
+  from { background-position: 0% 0%; }
+  to { background-position: 50% 22%; }
+}
+.month-slide[data-month="jan"] .month-story { font-family: var(--font-display); font-style: italic; font-size: 1.15rem; line-height: 1.75; }
+.month-slide[data-month="jan"] .month-gallery {
+  background: rgba(0, 0, 0, 0.22);
+  border-radius: 10px; padding: 0.8rem;
+}
+.month-slide[data-month="jan"] .slot-button { aspect-ratio: 4 / 3; padding: 5px; border-radius: 6px; }
+.month-slide[data-month="jan"] .month-gallery-slot { flex-basis: min(56%, 270px); }
+
+/* Feb — Mulberry Dusk: asymmetric quote-left / photo-right spread, overlapping fan. */
+.month-slide[data-month="feb"] .month-story { font-family: var(--font-display); font-style: italic; font-size: 1.18rem; line-height: 1.75; }
+.month-slide[data-month="feb"] .month-gallery { justify-content: center; padding-bottom: 1.1rem; }
+@media (min-width: 860px) {
+  .month-layout-editorial-spread .month-content { display: grid; grid-template-columns: 1.05fr 0.95fr; column-gap: 2rem; align-items: start; }
+  .month-layout-editorial-spread .month-topbar,
+  .month-layout-editorial-spread .month-story,
+  .month-layout-editorial-spread .month-romantic,
+  .month-layout-editorial-spread .month-moments { grid-column: 1; }
+}
+.month-slide[data-month="feb"] .month-gallery-slot { flex-basis: min(52%, 230px); }
+.month-slide[data-month="feb"] .month-gallery-slot:nth-child(odd) { transform: rotate(-3deg) translateY(6px); }
+.month-slide[data-month="feb"] .month-gallery-slot:nth-child(even) { transform: rotate(2deg) translateY(-2px); }
+.month-slide[data-month="feb"] .month-gallery-slot + .month-gallery-slot { margin-left: -16px; }
+.month-slide[data-month="feb"] .slot-button { padding: 7px 7px 20px; border-radius: 3px; background: #fff7f9; }
+
+/* Mar — Botanical Matcha Poster: oversized masthead, split story/scrapbook columns (desktop). */
+.month-slide[data-month="mar"] .month-title { font-size: clamp(2.6rem, 10vw, 4rem); letter-spacing: 0.01em; }
+.month-slide[data-month="mar"] .slot-button { aspect-ratio: 3 / 4; }
+.month-slide[data-month="mar"] .month-gallery-slot { flex-basis: min(66%, 230px); }
+.month-slide[data-month="mar"] .month-gallery-slot:nth-child(even) { transform: translateY(14px); }
+@media (min-width: 760px) {
+  .month-layout-poster-split .month-content { display: grid; grid-template-columns: 1.1fr 0.9fr; column-gap: 2rem; align-items: start; }
+  .month-layout-poster-split .month-topbar,
+  .month-layout-poster-split .month-story,
+  .month-layout-poster-split .month-romantic { grid-column: 1; }
+  .month-layout-poster-split .month-moments { grid-column: 2; margin-top: 0; }
+}
+
+/* Apr — Solar Apricot Editorial: sans masthead over the fixed bg (theme kept, watermark retired for shell parity). */
+.month-slide[data-month="apr"] .month-title {
+  font-family: var(--font-body); font-weight: 800; text-transform: uppercase;
+  font-size: clamp(2.6rem, 11vw, 4.6rem); line-height: 0.95; letter-spacing: -0.01em;
+}
+.month-slide[data-month="apr"] .slot-button { aspect-ratio: 21 / 9; border-radius: 16px; }
+.month-slide[data-month="apr"] .month-gallery-slot { flex-basis: min(92%, 560px); }
+
+/* May — Electric Saffron: split masthead against a golden sun-arc, rounded reel below. */
+.month-slide[data-month="may"]::before {
+  background-image:
+    radial-gradient(circle at 50% -12%, rgba(251, 191, 36, 0.30), transparent 55%),
+    radial-gradient(80% 50% at 50% 112%, rgba(251, 191, 36, 0.12), transparent 65%);
+  background-size: 170% 170%, 170% 170%;
+  animation: sunShimmer 7s ease-in-out infinite alternate;
+}
+@keyframes sunShimmer {
+  from { opacity: 0.65; background-position: 0% 0%, 50% 100%; }
+  to { opacity: 1; background-position: 50% 14%, 50% 86%; }
+}
+.month-slide[data-month="may"] .month-title { font-size: clamp(2.8rem, 11vw, 4.4rem); letter-spacing: 0.01em; }
+@media (min-width: 860px) {
+  .month-layout-split-masthead .month-content { display: grid; grid-template-columns: 1.1fr 0.9fr; column-gap: 2rem; align-items: start; }
+  .month-layout-split-masthead .month-topbar { grid-column: 1; }
+  .month-layout-split-masthead .month-story,
+  .month-layout-split-masthead .month-romantic,
+  .month-layout-split-masthead .month-moments { grid-column: 2; }
+}
+.month-slide[data-month="may"] .slot-button { aspect-ratio: 4 / 3; border-radius: 16px; }
+.month-slide[data-month="may"] .month-gallery-slot { flex-basis: min(64%, 300px); }
+
+/* Jun — Lagoon Mint: top-anchored title, floating story dock, airy mosaic gallery (desktop). */
+.month-slide[data-month="jun"] { padding-top: 1.25rem; }
+.month-slide[data-month="jun"] .month-days { text-align: right; }
+.month-slide[data-month="jun"] .slot-button { aspect-ratio: 4 / 3; }
+.month-slide[data-month="jun"] .slot-caption { font-family: var(--font-display); font-style: italic; }
+@media (min-width: 900px) {
+  .month-slide[data-month="jun"] .month-gallery {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; overflow: visible; padding-bottom: 1rem;
+  }
+  .month-slide[data-month="jun"] .month-gallery-slot { flex: none; }
+  .month-slide[data-month="jun"] .month-gallery-slot:nth-child(1),
+  .month-slide[data-month="jun"] .month-gallery-slot:nth-child(6) { grid-column: span 2; }
+  .month-slide[data-month="jun"] .month-gallery-slot:nth-child(even) { transform: translateY(10px); }
+}
+
+/* Jul — Monsoon Violet: poetic left-column story over the pure bg photo. */
+.month-slide[data-month="jul"] .month-story { font-family: var(--font-display); font-style: italic; font-size: 1.15rem; line-height: 1.75; }
+.month-slide[data-month="jul"] .slot-button { aspect-ratio: 4 / 5; }
+.month-slide[data-month="jul"] .month-gallery-slot { flex-basis: min(64%, 290px); }
+@media (min-width: 860px) {
+  .month-layout-left-column .month-content { display: grid; grid-template-columns: 1fr 1fr; column-gap: 2rem; align-items: start; }
+  .month-layout-left-column .month-topbar,
+  .month-layout-left-column .month-story,
+  .month-layout-left-column .month-romantic,
+  .month-layout-left-column .month-moments { grid-column: 1; }
+}
+
+/* Aug — Sunset Coral: quote-first centerpiece over a warm dusk horizon, ledger + framed tabs. */
+.month-slide[data-month="aug"]::before {
+  background-image:
+    radial-gradient(90% 55% at 50% 108%, rgba(251, 113, 133, 0.20), transparent 65%),
+    linear-gradient(to bottom, transparent 58%, rgba(251, 113, 133, 0.10));
+  background-size: 170% 170%, 100% 100%;
+  animation: horizonFloat 8s ease-in-out infinite alternate;
+}
+@keyframes horizonFloat {
+  from { background-position: 50% 100%, 50% 0; }
+  to { background-position: 50% 82%, 50% 0; }
+}
+.month-layout-quote-ledger .month-content { display: flex; flex-direction: column; }
+.month-layout-quote-ledger .month-topbar { order: -2; }
+.month-layout-quote-ledger .month-romantic {
+  order: -1; font-size: clamp(1.6rem, 6vw, 2.3rem); line-height: 1.35;
+}
+.month-slide[data-month="aug"] .slot-button { border-width: 2px; }
+.month-slide[data-month="aug"] .slot-caption {
+  display: inline-block; background: var(--m-accent); color: var(--m-on-accent);
+  border-radius: 999px; padding: 0.15rem 0.65rem; font-size: 0.75rem; font-weight: 700;
+}
+
+/* Sep — Pistachio Ink: two-column ledger over the pure bg photo (no grid lines). */
+.month-slide[data-month="sep"] .month-gallery {
+  background: var(--m-surface);
+  border-radius: 10px; padding: 0.8rem;
+}
+.month-slide[data-month="sep"] .slot-button { aspect-ratio: 4 / 3; border-radius: 4px; }
+.month-slide[data-month="sep"] .month-gallery-slot { flex-basis: min(50%, 240px); }
+@media (min-width: 860px) {
+  .month-layout-ledger-strip .month-content { display: grid; grid-template-columns: 1fr 1fr; column-gap: 2rem; align-items: start; }
+  .month-layout-ledger-strip .month-topbar,
+  .month-layout-ledger-strip .month-story,
+  .month-layout-ledger-strip .month-romantic { grid-column: 1; }
+  .month-layout-ledger-strip .month-moments {
+    grid-column: 2; grid-row: 1 / span 5; margin-top: 0;
+  }
+}
+
+/* Oct — Velvet Garnet Cinema: spotlight vignette plate, subtitle-bar quote, timecoded reel. */
+.month-slide[data-month="oct"]::before {
+  background-image:
+    radial-gradient(120% 100% at 50% 50%, transparent 52%, rgba(0, 0, 0, 0.45)),
+    radial-gradient(65% 45% at 50% 40%, rgba(251, 113, 133, 0.13), transparent 65%);
+  animation: reelSettle 0.9s var(--ease-book) both;
+}
+@keyframes reelSettle { from { opacity: 0; transform: scale(1.045); } to { opacity: 1; transform: scale(1); } }
+.month-slide[data-month="oct"] .month-title {
+  text-align: center; text-transform: uppercase; letter-spacing: 0.3em;
+  font-size: clamp(1.6rem, 6vw, 2.4rem);
+}
+.month-slide[data-month="oct"] .month-days {
+  text-align: center; font-family: var(--font-display); font-weight: 500; text-transform: none;
+  font-size: clamp(1.7rem, 7vw, 2.6rem); letter-spacing: 0.04em;
+}
+.month-slide[data-month="oct"] .month-romantic {
+  padding: 0.7rem 1rem; text-align: center;
+}
+.month-slide[data-month="oct"] .month-gallery {
+  counter-reset: reel; background: var(--m-surface);
+  padding: 0.8rem;
+}
+.month-slide[data-month="oct"] .slot-button { aspect-ratio: 16 / 9; border-radius: 4px; }
+.month-slide[data-month="oct"] .month-gallery-slot { flex-basis: min(84%, 480px); }
+.month-slide[data-month="oct"] .month-gallery-slot::before {
+  counter-increment: reel; content: counter(reel, decimal-leading-zero);
+  position: absolute; top: 14px; left: 14px; z-index: 2;
+  background: var(--m-accent); color: var(--m-on-accent);
+  font-family: ui-monospace, Consolas, monospace; font-size: 0.68rem; font-weight: 700;
+  padding: 0.12rem 0.4rem; border-radius: 3px; pointer-events: none;
+}
+
+/* Nov — Silver Frost Monograph: Swiss grid, hairline gallery, side metadata rail (desktop). */
+.month-slide[data-month="nov"] .month-title {
+  font-family: var(--font-body); font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.02em; font-size: clamp(2rem, 7vw, 3rem);
+}
+/* Addition only (Nov base palette/layout unchanged): soft mist overlay + quiet vignette. */
+.month-slide[data-month="nov"]::before {
+  background-image:
+    radial-gradient(90% 60% at 50% 28%, rgba(255, 255, 255, 0.38), transparent 70%),
+    radial-gradient(120% 100% at 50% 50%, transparent 58%, rgba(17, 24, 34, 0.12));
+  background-size: 160% 160%, 100% 100%;
+  animation: calmFloat 12s ease-in-out infinite alternate;
+}
+@keyframes calmFloat {
+  from { opacity: 0.75; background-position: 50% 0%, 50% 50%; }
+  to { opacity: 1; background-position: 50% 12%, 50% 50%; }
+}
+.month-slide[data-month="nov"] .month-gallery { gap: 10px; }
+.month-slide[data-month="nov"] .slot-button { background: transparent; border-radius: 2px; }
+@media (min-width: 900px) {
+  .month-layout-swiss-grid .month-content { display: grid; grid-template-columns: 1fr 220px; column-gap: 2rem; align-items: start; }
+  .month-layout-swiss-grid .month-topbar { grid-column: 1; }
+}
+
+/* Dec — Champagne Indigo Finale: centred finale over the pure bg photo (no dot field). */
+.month-layout-finale { text-align: center; }
+.month-slide[data-month="dec"] .month-title { color: var(--m-accent); }
+.month-slide[data-month="dec"] .month-romantic { font-size: clamp(1.5rem, 5vw, 2rem); }
+.month-slide[data-month="dec"] .slot-button { aspect-ratio: 4 / 3; border-color: rgba(250, 204, 21, 0.5); }
+
+/* Floating Back/Next pills — no bottom bar box over the photo. */
+.slide-controls {
+  position: sticky; bottom: 0; left: 0; right: 0; z-index: 30;
+  display: flex; justify-content: space-between; gap: 1rem;
+  padding: 0.9rem 1.25rem calc(0.9rem + env(safe-area-inset-bottom));
+  pointer-events: none;
+}
+.nav-button {
+  pointer-events: auto; white-space: nowrap;
+  background: var(--nav-bg, var(--surface)); color: var(--nav-ink, var(--ink));
+  border: 1px solid var(--nav-border, var(--border));
+  border-radius: 999px; padding: 0.7rem 1.35rem; font-size: 0.95rem; font-weight: 600;
+  transition: border-color 0.25s var(--ease-editorial), background-color 0.25s var(--ease-editorial);
+}
+.nav-button:hover { border-color: var(--m-accent, var(--accent)); }
+.nav-button-primary {
+  background: var(--m-accent, var(--accent)); color: var(--m-on-accent, var(--accent-ink));
+  border-color: var(--m-accent, var(--accent));
+}
+
+/* ---------- dedicated Photos button + drawer ---------- */
+.photos-drawer {
+  position: fixed; inset: 0; z-index: 70;
+  display: flex; align-items: flex-end; justify-content: center;
+}
+.photos-drawer[hidden] { display: none !important; }
+.photos-drawer-backdrop { position: absolute; inset: 0; background: rgba(10, 6, 8, 0.55); }
+.photos-drawer-panel {
+  position: relative; width: min(760px, 100%); max-height: 88dvh; overflow-y: auto;
+  background: var(--stage-surface, var(--m-surface, var(--surface))); color: var(--m-ink, var(--ink));
+  border-radius: 18px 18px 0 0; padding: 1.25rem 1.25rem calc(1.25rem + env(safe-area-inset-bottom));
+}
+.photos-drawer-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }
+.photos-drawer-title { font-size: 1.6rem; line-height: 1.2; }
+.photos-drawer-days { margin-top: 0.3rem; font-size: 0.85rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--m-accent, var(--accent)); font-weight: 700; }
+.photos-drawer-close {
+  flex: 0 0 auto; width: 42px; height: 42px; border-radius: 50%;
+  background: transparent; color: var(--m-ink, var(--ink));
+  border: 1px solid var(--m-border, var(--border)); font-size: 1.25rem; line-height: 1;
+}
+.photos-drawer-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 1.25rem; }
+.photos-drawer-grid .drawer-slot { margin: 0; }
+.photos-drawer-grid .slot-button { aspect-ratio: 4 / 5; }
+@media (min-width: 700px) {
+  .photos-drawer { align-items: center; padding: 2rem; }
+  .photos-drawer-panel { border-radius: 18px; }
+  .photos-drawer-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* ---------- hero actions (Photos + Story) & story sheet ---------- */
+.story-sheet {
+  position: fixed; inset: 0; z-index: 75;
+  display: flex; align-items: flex-end; justify-content: center;
+}
+.story-sheet[hidden] { display: none !important; }
+.story-sheet-backdrop { position: absolute; inset: 0; background: rgba(10, 6, 8, 0.55); }
+.story-sheet-panel {
+  position: relative; width: min(640px, 100%); max-height: 85dvh; overflow-y: auto;
+  background: var(--stage-surface, var(--m-surface, var(--surface))); color: var(--m-ink, var(--ink));
+  border-radius: 18px 18px 0 0; padding: 1.25rem 1.25rem calc(1.25rem + env(safe-area-inset-bottom));
+}
+.story-sheet-title { font-size: 1.8rem; line-height: 1.2; }
+.story-sheet-close {
+  flex: 0 0 auto; width: 42px; height: 42px; border-radius: 50%;
+  background: transparent; color: var(--m-ink, var(--ink));
+  border: 1px solid var(--m-border, var(--border)); font-size: 1.25rem; line-height: 1;
+}
+.story-sheet-text {
+  font-family: var(--font-display); font-style: italic;
+  font-size: 1.15rem; line-height: 1.75; margin-top: 1.25rem;
+}
+.story-sheet-romantic {
+  font-family: var(--font-display); font-style: italic;
+  color: var(--m-accent, var(--accent)); font-size: 1.25rem; line-height: 1.5; margin-top: 1.25rem;
+}
+.story-sheet-moments { margin: 1.5rem 0 0; padding: 0; list-style: none; }
+.story-sheet-moments li { padding: 0.7rem 0; font-size: 0.98rem; }
+.story-sheet-moments li::before { content: "—  "; color: var(--m-accent, var(--accent)); }
+@media (min-width: 700px) {
+  .story-sheet { align-items: center; padding: 2rem; }
+  .story-sheet-panel { border-radius: 18px; }
+}
+
+/* ---------- days sheet (Days button) ---------- */
+.days-sheet {
+  position: fixed; inset: 0; z-index: 76;
+  display: flex; align-items: flex-end; justify-content: center;
+}
+.days-sheet[hidden] { display: none !important; }
+.days-sheet-backdrop { position: absolute; inset: 0; background: rgba(10, 6, 8, 0.55); }
+.days-sheet-panel {
+  position: relative; width: min(560px, 100%); max-height: 85dvh; overflow-y: auto;
+  background: var(--stage-surface, var(--m-surface, var(--surface))); color: var(--m-ink, var(--ink));
+  border-radius: 18px 18px 0 0; padding: 1.25rem 1.25rem calc(1.25rem + env(safe-area-inset-bottom));
+}
+.days-sheet-title { font-size: 1.8rem; line-height: 1.2; }
+.days-sheet-count {
+  font-family: var(--font-display); font-variant-numeric: tabular-nums;
+  font-size: clamp(3.5rem, 14vw, 5.5rem); line-height: 1; text-align: center;
+  color: var(--m-accent, var(--accent)); margin: 1.5rem 0 0;
+}
+.days-sheet-fallback {
+  font-family: var(--font-display); font-style: italic; text-align: center;
+  color: var(--m-muted, var(--ink-muted)); font-size: 1.15rem; margin: 1.5rem 0 0;
+}
+.days-sheet-note { margin-top: 1rem; text-align: center; color: var(--m-muted, var(--ink-muted)); }
+@media (min-width: 700px) {
+  .days-sheet { align-items: center; padding: 2rem; }
+  .days-sheet-panel { border-radius: 18px; }
+}
+
+/* ---------- vault ---------- */
+#screen-vault { padding: 5.5rem 1.25rem 3rem; }
+.vault-inner { max-width: var(--column); margin: 0 auto; }
+.vault-card {
+  margin-top: 1.5rem; background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: clamp(1.5rem, 5vw, 2.5rem);
+}
+.vault-title { font-size: clamp(1.8rem, 7vw, 2.6rem); margin-bottom: 1rem; }
+.vault-question { font-family: var(--font-display); font-size: 1.25rem; font-style: italic; margin-bottom: 1.5rem; }
+#vault-form { display: flex; flex-direction: column; gap: 0.85rem; }
+#vault-answer {
+  width: 100%; padding: 0.9rem 1.1rem; font-size: 1rem; font-family: inherit;
+  border: 1px solid var(--border); border-radius: 12px; background: var(--bg); color: var(--ink);
+}
+#vault-answer:disabled { opacity: 0.5; }
+.vault-status { min-height: 1.6em; margin-top: 1rem; color: var(--accent); font-weight: 600; }
+.vault-attempts { color: var(--ink-muted); font-size: 0.9rem; }
+.vault-hint { margin-top: 0.75rem; font-style: italic; color: var(--ink-muted); }
+.vault-countdown { margin-top: 1.25rem; font-family: var(--font-display); font-size: 1.4rem; color: var(--accent); }
+.vault-countdown-note { font-family: var(--font-body); font-size: 0.9rem; color: var(--ink-muted); }
+.vault-message {
+  white-space: pre-line; font-family: var(--font-display);
+  font-size: 1.18rem; line-height: 1.75; margin-bottom: 1.75rem;
+}
+@media (min-width: 640px) {
+  #vault-form { flex-direction: row; }
+  #vault-form .cta-button { flex: 0 0 auto; }
+}
+
+/* ---------- lightbox ---------- */
+.lightbox {
+  position: fixed; inset: 0; z-index: 80; background: rgba(43, 33, 24, 0.96);
+  display: flex; align-items: center; justify-content: center; padding: 4.5rem 3.5rem 2rem;
+}
+.lightbox[hidden] { display: none !important; }
+.lightbox-figure { margin: 0; max-width: 100%; text-align: center; }
+#lightbox-img { display: block; max-width: 100%; max-height: 76dvh; margin: 0 auto; object-fit: contain; border-radius: 12px; }
+.lightbox-fallback {
+  max-width: 420px; margin: 0 auto; padding: 3rem 2rem; border: 1px dashed var(--border);
+  border-radius: var(--radius); color: var(--bg); font-size: 0.95rem; background: transparent;
+}
+.lightbox-caption-row {
+  display: flex; justify-content: space-between; gap: 1rem; margin-top: 1rem;
+  color: var(--bg); font-size: 0.92rem; text-align: left;
+}
+#lightbox-counter { color: var(--border); white-space: nowrap; }
+.lightbox-close,
+.lightbox-nav {
+  position: absolute; background: transparent; color: var(--bg);
+  border: 1px solid rgba(255, 253, 247, 0.45); border-radius: 999px;
+  width: 48px; height: 48px; font-size: 1.3rem; line-height: 1;
+}
+.lightbox-close { top: 16px; right: 16px; }
+.lightbox-prev { left: 14px; top: 50%; transform: translateY(-50%); }
+.lightbox-next { right: 14px; top: 50%; transform: translateY(-50%); }
+
+/* ---------- small screens (360×740 / 390×844) & wide screens ---------- */
+@media (max-width: 480px) {
+  body { font-size: 16px; }
+  .wrapped-header { padding-right: 7.5rem; }
+  .audio-toggle { padding: 0.45rem 0.7rem; font-size: 0.8rem; }
+  .lightbox { padding: 4.5rem 0.75rem 1.5rem; }
+  .lightbox-prev { left: 6px; }
+  .lightbox-next { right: 6px; }
+  .lightbox-close, .lightbox-nav { width: 42px; height: 42px; }
+}
+@media (min-width: 1024px) {
+  .month-gallery-slot { flex-basis: 320px; }
+}
+
+/* ---------- reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  /* Page turns become a calm 120ms opacity crossfade — no rotateY/scale. */
+  .page-turn-out-next,
+  .page-turn-out-prev,
+  .page-turn-in-next,
+  .page-turn-in-prev,
+  .page-turn-in-active { transform: none; transform-origin: center; }
+  .page-turn-out-next,
+  .page-turn-out-prev { transition: opacity 120ms var(--ease-editorial); }
+  .page-turn-in-active { transition: opacity 120ms var(--ease-editorial); }
+  .page-turn-out-next::after,
+  .page-turn-out-prev::after { animation: none; opacity: 0; }
+  .page-turn-in-active .eyebrow,
+  .page-turn-in-active .month-title,
+  .page-turn-in-active .home-title,
+  .page-turn-in-active .vault-title,
+  .page-turn-in-active .month-days,
+  .page-turn-in-active .month-gallery-label,
+  .page-turn-in-active .month-gallery,
+  .page-turn-in-active .home-note,
+  .page-turn-in-active .month-story,
+  .page-turn-in-active .cta-button,
+  .page-turn-in-active .month-romantic,
+  .page-turn-in-active .month-moments li,
+  .page-turn-in-active .vault-question,
+  .page-turn-in-active #vault-form { animation: none; }
+  /* Cover: no ambient drift, no dot pulse, no press travel under reduced motion. */
+  #screen-home,
+  .month-slide::before { animation: none; }
+  .audio-toggle.is-playing .audio-dot { animation: none; }
+  #screen-home .cta-button { transition: none; }
+  #screen-home .cta-button:hover,
+  #screen-home .cta-button:active { transform: none; }
+}

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Year Wrapped — Aashu &amp; Barbie. Twelve months, our photos, and a secret message." />
+  <title>Year Wrapped — Aashu &amp; Barbie</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+
+  <!-- Persistent background music. Drop your file at ./audio/song.mp3.
+       If it is missing the app still works — playback simply stays off. -->
+  <audio id="bg-audio" preload="auto" src="./audio/song.mp3"></audio>
+  <!-- Hidden partner player for overlapping Apple-Music-style crossfades. -->
+  <audio id="bg-audio-2" class="bg-audio-spare" preload="none" aria-hidden="true" tabindex="-1"></audio>
+  <div class="audio-controls">
+    <button id="audio-toggle" type="button" class="audio-toggle audio-pill" aria-pressed="false" aria-label="Toggle background music">
+      <span class="audio-dot" aria-hidden="true"></span><span id="audio-toggle-label">Play Song</span>
+    </button>
+  </div>
+
+  <main id="app">
+
+    <!-- ============ HOME ============ -->
+    <section id="screen-home" class="screen is-active" aria-label="Year Wrapped cover">
+      <div class="home-inner">
+        <h1 class="home-title">Year <span class="title-accent">Wrapped</span></h1>
+        <p class="home-note">All I know is that I want to experience every little thing in life with you. I want to see you smile, make you laugh over silly things, hold your hand, hug you whenever I feel like it, annoy you with my endless love and make countless memories together. I am excited for all the beautiful moments waiting for us, from our little everyday routines to the biggest milestones of our lives. I want to celebrate your happiness, stand beside you on difficult days and keep falling in love with you in all the little ways. Honestly, I can't wait to call you my wife someday and build a beautiful life together. ❤️</p>
+        <button
+          id="cta-start"
+          type="button"
+          class="cta-button"
+          onclick="window.wrappedApp && window.wrappedApp.startWrapped();"
+        >Let&rsquo;s see our wrapped of this year<span class="cta-arrow" aria-hidden="true">&rarr;</span></button>
+      </div>
+    </section>
+
+    <!-- ============ MONTH SLIDES (built by script.js from data.js) ============ -->
+    <section id="screen-wrapped" class="screen" hidden>
+      <header class="wrapped-header">
+        <p class="progress-label"><span id="progress-label">1 / 12</span></p>
+        <div class="top-actions">
+          <button id="month-days-btn" type="button" class="top-action-btn">Days</button>
+          <button id="month-story-btn" type="button" class="top-action-btn">Story</button>
+          <button id="month-photos-btn" type="button" class="top-action-btn">Photos (6)</button>
+          <!-- Playing pill is the fixed #audio-toggle (top-right, same row) -->
+        </div>
+      </header>
+
+      <div id="slides" class="slides"></div>
+
+      <nav class="slide-controls" aria-label="Month navigation">
+        <button id="btn-back" type="button" class="nav-button">&larr; Back</button>
+        <button id="btn-next" type="button" class="nav-button nav-button-primary">Next &rarr;</button>
+      </nav>
+    </section>
+
+    <!-- ============ SECRET VAULT ============ -->
+    <section id="screen-vault" class="screen" hidden>
+      <div class="vault-inner">
+        <button id="btn-vault-back" type="button" class="nav-button">&larr; Back</button>
+
+        <div id="vault-locked-view" class="vault-card">
+          <p class="eyebrow">The secret message vault</p>
+          <h2 class="vault-title">One last thing&hellip;</h2>
+          <p id="vault-question" class="vault-question"></p>
+
+          <form id="vault-form" novalidate>
+            <label class="visually-hidden" for="vault-answer">Your answer</label>
+            <input
+              id="vault-answer"
+              type="text"
+              autocomplete="off"
+              autocapitalize="none"
+              spellcheck="false"
+              placeholder="Type your answer"
+            />
+            <button id="vault-submit" type="submit" class="cta-button">Unlock</button>
+          </form>
+
+          <p id="vault-status" class="vault-status" aria-live="polite"></p>
+          <p id="vault-attempts" class="vault-attempts"></p>
+          <p id="vault-hint" class="vault-hint" hidden></p>
+          <p id="vault-countdown" class="vault-countdown" hidden>
+            Locked for <span id="vault-countdown-time">60:00</span><br />
+            <span class="vault-countdown-note">Come back when the timer ends — your attempts will reset.</span>
+          </p>
+        </div>
+
+        <div id="vault-unlocked-view" class="vault-card" hidden>
+          <p class="eyebrow">Unlocked — for you</p>
+          <h2 class="vault-title">A letter, just for you</h2>
+          <p id="vault-message" class="vault-message"></p>
+          <button id="btn-vault-relock" type="button" class="nav-button">Lock again</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ DAYS SHEET (per-month days + optional milestone, opened by the Days button) ============ -->
+  <div id="days-sheet" class="days-sheet" role="dialog" aria-modal="true" aria-labelledby="days-sheet-title" hidden>
+    <div class="days-sheet-backdrop" aria-hidden="true"></div>
+    <div class="days-sheet-panel">
+      <header class="photos-drawer-header">
+        <div>
+          <h2 id="days-sheet-title" class="days-sheet-title"></h2>
+          <p id="days-sheet-days" class="photos-drawer-days"></p>
+        </div>
+        <button id="days-sheet-close" type="button" class="story-sheet-close" aria-label="Close days">&times;</button>
+      </header>
+      <p id="days-sheet-count" class="days-sheet-count" hidden></p>
+      <p id="days-sheet-fallback" class="days-sheet-fallback" hidden>0 days together this month</p>
+      <p id="days-sheet-note" class="days-sheet-note" hidden></p>
+    </div>
+  </div>
+
+  <!-- ============ STORY SHEET (per-month story, opened by the Story button) ============ -->
+  <div id="story-sheet" class="story-sheet" role="dialog" aria-modal="true" aria-labelledby="story-sheet-title" hidden>
+    <div class="story-sheet-backdrop" aria-hidden="true"></div>
+    <div class="story-sheet-panel">
+      <header class="photos-drawer-header">
+        <div>
+          <h2 id="story-sheet-title" class="story-sheet-title"></h2>
+          <p id="story-sheet-days" class="photos-drawer-days"></p>
+        </div>
+        <button id="story-sheet-close" type="button" class="story-sheet-close" aria-label="Close story">&times;</button>
+      </header>
+      <p id="story-sheet-text" class="story-sheet-text"></p>
+      <p id="story-sheet-romantic" class="story-sheet-romantic" hidden></p>
+      <ul id="story-sheet-moments" class="story-sheet-moments" hidden></ul>
+    </div>
+  </div>
+
+  <!-- ============ PHOTOS DRAWER (per-month gallery, opened by the Photos button) ============ -->
+  <div id="photos-drawer" class="photos-drawer" role="dialog" aria-modal="true" aria-labelledby="photos-drawer-title" hidden>
+    <div class="photos-drawer-backdrop" aria-hidden="true"></div>
+    <div class="photos-drawer-panel">
+      <header class="photos-drawer-header">
+        <div>
+          <h2 id="photos-drawer-title" class="photos-drawer-title"></h2>
+          <p id="photos-drawer-days" class="photos-drawer-days"></p>
+          <p id="photos-drawer-count" class="photos-drawer-days"></p>
+        </div>
+        <button id="photos-drawer-close" type="button" class="photos-drawer-close" aria-label="Close photos">&times;</button>
+      </header>
+      <div id="photos-drawer-grid" class="photos-drawer-grid"></div>
+    </div>
+  </div>
+
+  <!-- ============ PHOTO LIGHTBOX (shared for every month) ============ -->
+  <div id="photo-lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
+    <button id="lightbox-close" type="button" class="lightbox-close" aria-label="Close photo">&times;</button>
+    <button id="lightbox-prev" type="button" class="lightbox-nav lightbox-prev" aria-label="Previous photo">&larr;</button>
+    <figure class="lightbox-figure">
+      <img id="lightbox-img" src="" alt="" decoding="async" />
+      <div id="lightbox-fallback" class="lightbox-fallback" hidden></div>
+      <figcaption class="lightbox-caption-row">
+        <span id="lightbox-caption"></span>
+        <span id="lightbox-counter"></span>
+      </figcaption>
+    </figure>
+    <button id="lightbox-next" type="button" class="lightbox-nav lightbox-next" aria-label="Next photo">&rarr;</button>
+  </div>
+
+  <script type="module" src="./script.js"></script>
+</body>
+</html>
