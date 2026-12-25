@@ -285,7 +285,7 @@ input:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   opacity: 0;
   position: relative;
   backface-visibility: hidden;
-  transition: opacity 380ms var(--ease-book), transform 380ms var(--ease-book);
+  transition: opacity 200ms var(--ease-book), transform 200ms var(--ease-book);
   pointer-events: none;
 }
 .page-turn-out-next { transform-origin: left center; transform: perspective(1800px) rotateY(-10deg) scale(0.985); }
@@ -310,7 +310,7 @@ input:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .page-turn-in-active {
   opacity: 1;
   transform: perspective(1800px) rotateY(0deg) scale(1);
-  transition: opacity 480ms var(--ease-book), transform 480ms var(--ease-book);
+  transition: opacity 320ms var(--ease-book), transform 320ms var(--ease-book);
 }
 @keyframes pageFadeUp {
   from { opacity: 0; transform: translateY(12px); }
@@ -331,21 +331,21 @@ input:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .page-turn-in-active .month-moments li,
 .page-turn-in-active .vault-question,
 .page-turn-in-active #vault-form {
-  animation: pageFadeUp 440ms var(--ease-editorial) both;
+  animation: pageFadeUp 360ms var(--ease-editorial) both;
 }
 .page-turn-in-active .month-title,
 .page-turn-in-active .home-title,
-.page-turn-in-active .vault-title { animation-delay: 70ms; }
-.page-turn-in-active .month-days { animation-delay: 140ms; }
+.page-turn-in-active .vault-title { animation-delay: 40ms; }
+.page-turn-in-active .month-days { animation-delay: 80ms; }
 .page-turn-in-active .month-gallery-label,
 .page-turn-in-active .month-gallery,
-.page-turn-in-active .home-note { animation-delay: 210ms; }
+.page-turn-in-active .home-note { animation-delay: 120ms; }
 .page-turn-in-active .month-story,
 .page-turn-in-active .cta-button,
-.page-turn-in-active #vault-form { animation-delay: 280ms; }
+.page-turn-in-active #vault-form { animation-delay: 160ms; }
 .page-turn-in-active .month-romantic,
-.page-turn-in-active .month-moments li { animation-delay: 350ms; }
-.page-turn-in-active .vault-question { animation-delay: 140ms; }
+.page-turn-in-active .month-moments li { animation-delay: 200ms; }
+.page-turn-in-active .vault-question { animation-delay: 80ms; }
 
 .month-title { font-size: clamp(2.1rem, 8vw, 3.2rem); line-height: 1.1; }
 .month-days { margin-top: 0.6rem; font-size: 0.85rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--m-accent); font-weight: 700; }

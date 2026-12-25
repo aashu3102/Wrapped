@@ -518,25 +518,60 @@ import { WRAPPED_DATA, computeTotalDays, validateWrappedData } from "./data.js";
     return m && Array.isArray(m.photos) ? m.photos : [];
   }
 
+  var lbShowingThumb = false;
+  function preloadNeighborFull(index) {
+    var photos = currentPhotos();
+    if (index < 0 || index >= photos.length) return;
+    var resolved = months[lbMonth] && months[lbMonth]._resolvedPhotos;
+    var src = (resolved && resolved[index]) || photoEntry(photos[index], months[lbMonth].id, index).src;
+    var img = new Image();
+    img.decoding = "async";
+    img.src = src;
+  }
+
   function renderLightboxPhoto() {
     var photos = currentPhotos();
     if (lbPhoto < 0 || lbPhoto >= photos.length) return;
     var photo = photoEntry(photos[lbPhoto], months[lbMonth].id, lbPhoto);
     var resolvedPhotos = months[lbMonth]._resolvedPhotos;
-    if (resolvedPhotos && resolvedPhotos[lbPhoto]) {
-      photo = { src: resolvedPhotos[lbPhoto], caption: photo.caption };
-    }
+    var fullSrc = (resolvedPhotos && resolvedPhotos[lbPhoto]) || photo.src;
+    var thumbSrc = fullSrc.replace(/\/photos\/([^/]+)\/([^/]+)\.[^.]+$/, "/photos/$1/thumbs/$2.jpg");
     lightboxFallback.hidden = true;
     lightboxImg.hidden = false;
-    lightboxImg.src = photo.src;
+    /* Instant open: show the cached thumbnail now, swap in full quality when it arrives. */
+    lbShowingThumb = thumbSrc !== fullSrc;
+    lightboxImg.src = lbShowingThumb ? thumbSrc : fullSrc;
     lightboxImg.alt = photo.caption || ((months[lbMonth].label || "Month") + " photo " + (lbPhoto + 1));
     lightboxCaption.textContent = photo.caption || "";
     lightboxCounter.textContent = (lbPhoto + 1) + " / " + photos.length;
+    if (lbShowingThumb) {
+      var wantedSrc = lightboxImg.src; /* absolute URL as resolved by the browser */
+      var preload = new Image();
+      preload.onload = function () {
+        if (lbShowingThumb && lightboxImg.src === wantedSrc) {
+          lightboxImg.src = fullSrc;
+          lbShowingThumb = false;
+        }
+      };
+      preload.onerror = function () { /* keep the thumbnail visible */ };
+      preload.src = fullSrc;
+    }
+    preloadNeighborFull(lbPhoto - 1);
+    preloadNeighborFull(lbPhoto + 1);
   }
 
   lightboxImg.addEventListener("error", function () {
-    var photos = currentPhotos();
-    var photo = photos[lbPhoto] ? photoEntry(photos[lbPhoto], months[lbMonth].id, lbPhoto) : null;
+    if (lbShowingThumb) {
+      /* Thumbnail failed: fall back to the full original instead of the placeholder. */
+      lbShowingThumb = false;
+      var photos = currentPhotos();
+      var resolvedPhotos = months[lbMonth] && months[lbMonth]._resolvedPhotos;
+      var fullSrc = (resolvedPhotos && resolvedPhotos[lbPhoto]) ||
+        (photos[lbPhoto] ? photoEntry(photos[lbPhoto], months[lbMonth].id, lbPhoto).src : "");
+      if (fullSrc) { lightboxImg.src = fullSrc; return; }
+    }
+    var photos2 = currentPhotos();
+    var photo = photos2[lbPhoto] ? photoEntry(photos2[lbPhoto], months[lbMonth].id, lbPhoto) : null;
     lightboxImg.hidden = true;
     lightboxFallback.hidden = false;
     lightboxFallback.textContent = photo
@@ -645,32 +680,40 @@ import { WRAPPED_DATA, computeTotalDays, validateWrappedData } from "./data.js";
     var entries = drawerPhotos.map(function (rawPhoto, photoIndex) {
       return { photo: photoEntry(rawPhoto, monthData.id, photoIndex), photoIndex: photoIndex };
     });
-    Promise.all(entries.map(function (entry) {
-      return resolvePhotoPair(entry.photo.src);
-    })).then(function (resolvedPairs) {
-      /* Lightbox always opens the full-resolution originals. */
-      monthData._resolvedPhotos = resolvedPairs.map(function (pair) { return pair.full; });
-      entries.forEach(function (entry, i) {
-        var photo = { src: resolvedPairs[i].thumb || resolvedPairs[i].full, caption: entry.photo.caption };
-        var photoIndex = entry.photoIndex;
-        var figure = el("figure", "month-gallery-slot drawer-slot");
-        figure.setAttribute("data-fallback", "Add photo: " + photo.src);
-        var button = el("button", "slot-button");
-        button.type = "button";
-        button.setAttribute("aria-label", "View photo " + (photoIndex + 1) + " of " + (monthData.label || ""));
-        var img = document.createElement("img");
-        img.src = photo.src;
-        img.alt = photo.caption || ((monthData.label || "Month") + " photo " + (photoIndex + 1));
-        img.loading = "lazy";
-        img.decoding = "async";
-        img.addEventListener("error", function () { markMissing(figure, img); });
-        if (img.complete && img.naturalWidth === 0 && img.src) markMissing(figure, img);
-        button.appendChild(img);
-        button.addEventListener("click", function () { openLightbox(monthIndex, photoIndex, button); });
-        figure.appendChild(button);
-        if (photo.caption) figure.appendChild(el("figcaption", "slot-caption", photo.caption));
-        photosDrawerGrid.appendChild(figure);
+    /* Thumbnails build instantly; full originals resolve in the background
+       (extension fallback) and are cached for the lightbox. */
+    entries.forEach(function (entry) {
+      var photoIndex = entry.photoIndex;
+      var thumbSrc = entry.photo.src.replace(/\/photos\/([^/]+)\/([^/]+)\.[^.]+$/, "/photos/$1/thumbs/$2.jpg");
+      var figure = el("figure", "month-gallery-slot drawer-slot");
+      figure.setAttribute("data-fallback", "Add photo: " + entry.photo.src);
+      var button = el("button", "slot-button");
+      button.type = "button";
+      button.setAttribute("aria-label", "View photo " + (photoIndex + 1) + " of " + (monthData.label || ""));
+      var img = document.createElement("img");
+      img.src = thumbSrc;
+      img.alt = entry.photo.caption || ((monthData.label || "Month") + " photo " + (photoIndex + 1));
+      img.loading = "lazy";
+      img.decoding = "async";
+      var triedFull = false;
+      img.addEventListener("error", function () {
+        if (!triedFull) { triedFull = true; img.src = entry.photo.src; return; }
+        markMissing(figure, img);
       });
+      if (img.complete && img.naturalWidth === 0 && img.src) {
+        if (!triedFull) { triedFull = true; img.src = entry.photo.src; }
+        else markMissing(figure, img);
+      }
+      button.appendChild(img);
+      button.addEventListener("click", function () { openLightbox(monthIndex, photoIndex, button); });
+      figure.appendChild(button);
+      if (entry.photo.caption) figure.appendChild(el("figcaption", "slot-caption", entry.photo.caption));
+      photosDrawerGrid.appendChild(figure);
+    });
+    Promise.all(entries.map(function (entry) {
+      return resolvePhotoSrc(entry.photo.src);
+    })).then(function (resolvedSrcs) {
+      monthData._resolvedPhotos = resolvedSrcs;
     });
   }
 
@@ -987,6 +1030,7 @@ import { WRAPPED_DATA, computeTotalDays, validateWrappedData } from "./data.js";
      ===================================================================== */
   var currentIndex = -1; /* -1 home, 0-11 months, 12 vault */
   var isTransitioning = false;
+  var pendingNavDir = null; /* latest tap direction queued mid-transition */
   var screenHome = $("screen-home");
   var screenWrapped = $("screen-wrapped");
   var screenVault = $("screen-vault");
@@ -995,9 +1039,9 @@ import { WRAPPED_DATA, computeTotalDays, validateWrappedData } from "./data.js";
      away from its spine edge (380ms), swap + scroll-reset, then the next
      sheet opens and settles flat (480ms + staggered fade-up inside it).
      Next hinges from the left spine, Back from the right — no sliding. */
-  var EXIT_MS = reducedMotion ? 120 : 380;
-  var ENTER_MS = reducedMotion ? 120 : 480;
-  var ENTER_CLEANUP_MS = reducedMotion ? 140 : 900; /* staggered children finish ~790ms after enter */
+  var EXIT_MS = reducedMotion ? 120 : 200;
+  var ENTER_MS = reducedMotion ? 120 : 320;
+  var ENTER_CLEANUP_MS = reducedMotion ? 140 : 640; /* staggered children finish ~560ms after enter */
 
   function pageElFor(index) {
     if (index === -1) return screenHome;
@@ -1067,6 +1111,14 @@ import { WRAPPED_DATA, computeTotalDays, validateWrappedData } from "./data.js";
           prefetchImg.decoding = "async";
           prefetchImg.src = nextBgSrc;
         }
+        var nextPhotos = Array.isArray(months[target + 1].photos) ? months[target + 1].photos : [];
+        nextPhotos.slice(0, 6).forEach(function (rawPhoto, i) {
+          var thumb = photoEntry(rawPhoto, months[target + 1].id, i).src
+            .replace(/\/photos\/([^/]+)\/([^/]+)\.[^.]+$/, "/photos/$1/thumbs/$2.jpg");
+          var thumbImg = new Image();
+          thumbImg.decoding = "async";
+          thumbImg.src = thumb;
+        });
       }
       $("progress-label").textContent = (target + 1) + " / 12";
       var headerPhotosBtn = $("month-photos-btn");
@@ -1089,7 +1141,12 @@ import { WRAPPED_DATA, computeTotalDays, validateWrappedData } from "./data.js";
 
   function goToIndex(index, direction) {
     var target = Math.max(-1, Math.min(12, index));
-    if (isTransitioning || target === currentIndex) return;
+    if (target === currentIndex) return;
+    if (isTransitioning) {
+      /* Remember the tap direction — executed the instant this transition settles. */
+      pendingNavDir = direction || (target > currentIndex ? "next" : "prev");
+      return;
+    }
 
     var dir = direction || (target > currentIndex ? "next" : "prev");
     var outClass = dir === "prev" ? "page-turn-out-prev" : "page-turn-out-next";
@@ -1129,7 +1186,14 @@ import { WRAPPED_DATA, computeTotalDays, validateWrappedData } from "./data.js";
       setTimeout(function () {
         incomingEl.classList.remove(inClass, "page-turn-in-active");
       }, ENTER_CLEANUP_MS);
-      setTimeout(function () { isTransitioning = false; }, ENTER_MS);
+      setTimeout(function () {
+        isTransitioning = false;
+        if (pendingNavDir) {
+          var queuedDir = pendingNavDir;
+          pendingNavDir = null;
+          goToIndex(currentIndex + (queuedDir === "next" ? 1 : -1), queuedDir);
+        }
+      }, ENTER_MS);
     }, EXIT_MS);
   }
 
