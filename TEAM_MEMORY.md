@@ -406,6 +406,13 @@
 - **Key Contracts / Decisions Locked:** March story/moments render only inside the Story sheet (stage stays photo-only); wording preserved exactly as supplied.
 - **Handoff Notes:** Verified ESM syntax ✅, logic test ✅ (Mar story start + Rawatpur paragraph + 4 moments asserted), committed + pushed. Hard-refresh → March → Story: the full first-meet story reads in paragraphs, moments list below it.
 
+## 2026-12-25 — scrum-master (May story + key moments added from user's text)
+
+- **User Request Handled:** User supplied May's full story (chicken-poxmonth of video calls + red saree reaction; 13 May journey panic/Delhi-Kanpur metro run; late arrival + sasu maa fight tension; surprise gifts at crossing; Rawatpur Rave Moti sandwich/mall; Moti Jheel ticket-line spanks/towel; LLR Chinese Wok first meal together; lift-pass hug, swing-and-kiss, first lip kiss; rooftop crying + embrace; staying back a day, white polo gift, temple prayers as future husband-wife; second Moti Jheel day with Maggie/photos/kiss chase, Frooti/auto farewell, crying in metro/train/room) plus 2 key moments (mall spank; mandir promise + prasad flower still kept).
+- **Files Created / Modified:** `data.js` (May call now passes the complete verbatim story as `storyText` with `\n\n` paragraphs and single `\n` line breaks preserved; `keyMoments` override block for May x2 after the March block), `PROJECT_STATE.md`, `TEAM_MEMORY.md`.
+- **Key Contracts / Decisions Locked:** May story/moments render only in the Story sheet with pre-line breaks; June–Dec stories/moments still await user text.
+- **Handoff Notes:** Verified ESM syntax ✅, logic test ✅ (May story start + lip-kiss paragraph + 2 moments asserted), committed + pushed. Hard-refresh → May → Story: the full two-day account reads in paragraphs, both key moments listed below.
+
 ## 2026-12-25 — scrum-master (April story added from user's text)
 
 - **User Request Handled:** User supplied April's story (birthday trip cancelled due to puja, website made from distance; 1 April night missed-the-midnight-wish anger, morning hurt/silence, temple, guilt for making her cry on her birthday, then the photo that made him cry — "mai bht lucky manta aapke hone se meri life mei").
