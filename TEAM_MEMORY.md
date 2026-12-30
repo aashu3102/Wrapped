@@ -413,6 +413,13 @@
 - **Key Contracts / Decisions Locked:** May story/moments render only in the Story sheet with pre-line breaks; June–Dec stories/moments still await user text.
 - **Handoff Notes:** Verified ESM syntax ✅, logic test ✅ (May story start + lip-kiss paragraph + 2 moments asserted), committed + pushed. Hard-refresh → May → Story: the full two-day account reads in paragraphs, both key moments listed below.
 
+## 2026-12-25 — scrum-master (June story + key moments added from user's text)
+
+- **User Request Handled:** User supplied June's story (Ujjain trip return, impulse ticket from the train, Delhi packing, night train talk + surprise wait, morning Kanpur/Kalyanpur arrival, Moti Jheel prasad/photos/kisses, Zsquare Chinese Wok "apna wo spot" + hakka noodles, metro farewell back via Central on the same train) plus 2 key moments (long kissing sessions; jhumka gift she wore and showed).
+- **Files Created / Modified:** `data.js` (June override block now also sets `story` verbatim and `keyMoments` x2; June photos/bg/audio/days unchanged), `PROJECT_STATE.md`, `TEAM_MEMORY.md`.
+- **Key Contracts / Decisions Locked:** June story/moments render only in the Story sheet; wording preserved exactly as supplied.
+- **Handoff Notes:** Verified ESM syntax ✅, logic test ✅ (June story start + 2 moments asserted), committed + pushed. Hard-refresh → June → Story: the Ujjain-to-Kanpur account reads in paragraphs, both key moments listed below.
+
 ## 2026-12-25 — scrum-master (April story added from user's text)
 
 - **User Request Handled:** User supplied April's story (birthday trip cancelled due to puja, website made from distance; 1 April night missed-the-midnight-wish anger, morning hurt/silence, temple, guilt for making her cry on her birthday, then the photo that made him cry — "mai bht lucky manta aapke hone se meri life mei").

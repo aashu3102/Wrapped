@@ -93,6 +93,11 @@
   junMonth.bgSrc = "./images/bg/jun/bg.jpg";
   junMonth.audioSrc = "./audio/jun/jun.mp3";
   junMonth.daysTogether = 1;
+  junMonth.story = "June mei ham ujjain gaye hue thee pura trip se thake hare wapas laut rahe thee aapke ghar pe mummy thi nahi aap bahar nikal sakti thin aapne bass bola ki milne aajao mai train mei tha maine socha bhi nahi aur ticket kat lia milne k liye aur mai trip k baad bht excited tha aapse milne k liye mai delhi pahucha usi din raat mei train thi meri jaldi jaldi packing kia aur bass wait karne laga aapse milne k liye sham hua mai nikla metro lia sidha station aagaya wait kar rha tha aapse baat kar raha tha bht raat hogayi thi pr aap mere liye kuch surprise bana rahi thin to aap jagi hui thin aapse baat ho raha tha mast train shuru hogaya tha aur agli subh kanpur mei mai bht excited tha bht khus tha subh utra kanpur metro liya aur aane k liye nikal gaya mai kalyanpur pahucha aap aayin ham dono moti jheel gaye wahan ghume baat kiye maine aapko prasad diya aur phir ek koone mei gaye wahan photos khichayi aapne kiss kiya phir maine kiss kiya ache ache photos khichaye aur wow yarr itna maja aaya naa kya bataun phir ham dono zsquare gaye chinese wok pass baithe apna wo spot you remember babeeey isi din k baad ham dono ka wo spot bana ham dono hakka noodles khaye dher sari baatein ki aur phir jane ka time hogaya bass fir kya tha metro liye aur aapko chor diye kalyanpur phir wapas central aakr usi train se wapas jisse aaye thee";
+  junMonth.keyMoments = [
+    "Long kissing sessions",
+    "maine aapko jhumka diya aapne wo pehna phir dikhaya"
+  ];
 
   /* March key moments (user text 2026-12-25). */
   WRAPPED_DATA.months[2].keyMoments = [
