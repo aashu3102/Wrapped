@@ -427,6 +427,13 @@
 - **Key Contracts / Decisions Locked:** July story/moments render only in the Story sheet; wording preserved exactly as supplied, including the 11:56 / midnight-wish beat.
 - **Handoff Notes:** Verified ESM syntax ✅, logic test ✅ (July story start + midnight-wish beat + 2 moments asserted), committed + pushed. Hard-refresh → July → Story: all 4 paragraphs show, both key moments listed below.
 
+## 2026-12-25 — scrum-master (August story + key moments added from user's text)
+
+- **User Request Handled:** User supplied August's 3-day story — Day 01 (Zsquare Chinese Wok, Rave Moti chili potato, insisted she try the dress again with the phone trick — his phone hidden in her clothes, her phone taken along; outside he saw the photos: "hot diva you slayy gurl"; Moti Jheel photos in the heat, water refills, each other's photos; Girlfriend's Day together; Wow Momos big combo at Kalyanpur before her departure, her lost in thought before the order arrived, tearful farewell — "kyun jane deti ho hamko rakh lo n apne pass"), Day 02 (challenged that he couldn't come → ticket cut anyway, Kanpur, Bauni at the Airbnb; room/freshen up, metro photos "tall and sexyy", Zsquare Chinese Wok, SPM photos incl. the kiss photo and her neck; back to her room to change, drop-off, own room), Day 03 (Rave Moti nothing appealed → Burger King chocolate shake; pav bhaji + masala dosa opposite; Ganga Barrage → Atal Ghat, she fed him baingan despite his dislike, joking promise to feed her boiled kathal sabzi + paratha after shaadi; drop-off) closing "3 days coutnless memories" — plus 2 key moments (dress shown; Moti Jheel masti).
+- **Files Created / Modified:** `data.js` (August `month()` call now passes the verbatim 3-day story as `storyText` with the user's day headings kept, `keyMoments` x2 block after the July block; August photos x18/bg/audio/days=3 unchanged), `PROJECT_STATE.md`, `TEAM_MEMORY.md`.
+- **Key Contracts / Decisions Locked:** August story/moments render only in the Story sheet; the 3-day structure, headings and wording preserved exactly as supplied.
+- **Handoff Notes:** Verified ESM syntax ✅, logic test ✅ (day 01 start + Girlfriend's Day + day 02/03 beats + 2 moments + days=3 asserted), committed + pushed. Hard-refresh → August → Story: all 3 days read in order, both key moments listed below.
+
 ## 2026-12-25 — scrum-master (April story added from user's text)
 
 - **User Request Handled:** User supplied April's story (birthday trip cancelled due to puja, website made from distance; 1 April night missed-the-midnight-wish anger, morning hurt/silence, temple, guilt for making her cry on her birthday, then the photo that made him cry — "mai bht lucky manta aapke hone se meri life mei").
