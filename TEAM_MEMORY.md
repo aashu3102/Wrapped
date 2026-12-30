@@ -420,6 +420,13 @@
 - **Key Contracts / Decisions Locked:** June story/moments render only in the Story sheet; wording preserved exactly as supplied.
 - **Handoff Notes:** Verified ESM syntax ✅, logic test ✅ (June story start + 2 moments asserted), committed + pushed. Hard-refresh → June → Story: the Ujjain-to-Kanpur account reads in paragraphs, both key moments listed below.
 
+## 2026-12-25 — scrum-master (July story + key moments added from user's text)
+
+- **User Request Handled:** User supplied July's story (his birthday in Kanpur — first birthday after childhood celebrated fully together, she more excited than him; Kanpur → Kalyanpur room → Rawatpur/Rave Moti → JK temple morning photos → Zsquare same spot, chowmein + manchurian she wanted but couldn't eat, surprise shown; the midnight-wish hurt — awake till 11:56, no wish after 12, down/hurt all morning until her gift + explanation showed he had misunderstood; Burger King chocolate shake shared + snaps at Rave Moti; Ganga Barrage photos + Maggie; auto to her tuition; Pantaloons dress tease and the guilt of not seeing it; farewell at the tuition road) plus 2 key moments (dress tease; happiest birthday together).
+- **Files Created / Modified:** `data.js` (July `month()` call now passes the verbatim 4-paragraph story as `storyText`; `keyMoments` x2 block after the March block; July photos/bg/audio/days unchanged), `PROJECT_STATE.md`, `TEAM_MEMORY.md`.
+- **Key Contracts / Decisions Locked:** July story/moments render only in the Story sheet; wording preserved exactly as supplied, including the 11:56 / midnight-wish beat.
+- **Handoff Notes:** Verified ESM syntax ✅, logic test ✅ (July story start + midnight-wish beat + 2 moments asserted), committed + pushed. Hard-refresh → July → Story: all 4 paragraphs show, both key moments listed below.
+
 ## 2026-12-25 — scrum-master (April story added from user's text)
 
 - **User Request Handled:** User supplied April's story (birthday trip cancelled due to puja, website made from distance; 1 April night missed-the-midnight-wish anger, morning hurt/silence, temple, guilt for making her cry on her birthday, then the photo that made him cry — "mai bht lucky manta aapke hone se meri life mei").
