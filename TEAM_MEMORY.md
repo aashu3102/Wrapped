@@ -462,6 +462,13 @@
 - **Key Contracts / Decisions Locked:** December story renders only in the Story sheet; wording preserved exactly as supplied, closing line "successfully renewed our subscription ❤️" included.
 - **Handoff Notes:** Verified ESM syntax ✅, logic test ✅ (story start + shadow vow + forgiveness beat + renewal close + days=0 + all-12-stories-filled asserted), committed + pushed. Hard-refresh → December → Story: the closing paragraph shows. Remaining content gaps are only the optional ones: romantic lines, extra key moments, photo captions, and the vault secretMessage text.
 
+## 2026-12-25 — scrum-master (vault secret message set from user's text)
+
+- **User Request Handled:** User supplied the vault secret message (year-end letter to Barbie: imperfect year of fights/misunderstandings/difficult days but knowing/loving her deeper for it; loves her childish side, endless talks, little anger, smile and tiny details he notices; values her making space despite responsibilities; wanting better understanding/communication/effort in the coming year rather than perfection; excited for what's ahead — many more years, her achievements, holding her hand through hard days, someday the home they've talked about; "Thank you for being my Barbie. I love you, and I'm really glad it's you. ❤️"). It replaces the `EDIT ME` placeholder so a correct vault answer (`Marry you`) now reveals this letter (with the secret song as before).
+- **Files Created / Modified:** `data.js` (vault `secretMessage` set verbatim; question/answers/hint/successAudioSrc unchanged), `PROJECT_STATE.md`, `TEAM_MEMORY.md`.
+- **Key Contracts / Decisions Locked:** The letter appears only after a correct vault answer; wording preserved exactly as supplied.
+- **Handoff Notes:** Verified ESM syntax ✅, logic test ✅ (letter start + thank-you close + closing line + placeholder-gone + answer unchanged asserted), committed + pushed. Hard-refresh → any month → vault → correct answer: secret song plays and the letter shows. Remaining gaps are only optional content (romantic lines, extra key moments, photo captions).
+
 ## 2026-12-25 — scrum-master (April story added from user's text)
 
 - **User Request Handled:** User supplied April's story (birthday trip cancelled due to puja, website made from distance; 1 April night missed-the-midnight-wish anger, morning hurt/silence, temple, guilt for making her cry on her birthday, then the photo that made him cry — "mai bht lucky manta aapke hone se meri life mei").

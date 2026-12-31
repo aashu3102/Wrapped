@@ -67,8 +67,7 @@
       hint: "Hint: think about what my heart secretly wishes…",
       successAudioSrc: "./audio/secret/secret.mp3", /* EDIT: song played when the answer is correct */
       secretMessage:
-        "EDIT ME: write your secret message in data.js\n" +
-        "It appears here exactly as typed, line breaks preserved."
+        "Before this year ends, I just want to tell you how much you mean to me, Barbie. I know we haven't had a perfect year, we've had our fights, misunderstandings, difficult days and moments when we didn't know how to deal with things, but through all of it, I've got to know you a little more and love you a little deeper. I love your childish side, your endless talks, your little anger, your smile and even those small things you probably don't realise I notice. I know you have so many responsibilities and things to manage every day, yet you still make space for me in your life, and I genuinely value that. I don't expect us to be perfect in the coming year either; I just want us to keep understanding each other, communicating better and never stop putting efforts into what we have. I'm genuinely excited for all the things we are yet to experience together. I hope I get to love you through many more years, celebrate your achievements, hold your hand through difficult days and someday build the home we've talked about. Thank you for being my Barbie. I love you, and I'm really glad it's you. ❤️"
     },
 
     /* MONTH BY MONTH — EDIT EACH MONTH BELOW */
