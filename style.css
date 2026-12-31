@@ -165,7 +165,7 @@ input:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 #screen-wrapped[data-month="aug"] { --m-bg:#29100e; --m-ink:#fff5f3; --m-accent:#fb7185; --m-on-accent:#33100e; --m-surface:#3a1713; --m-border:rgba(255,245,243,.16); --m-muted:rgba(255,245,243,.62); --nav-bg:#3a1713; --nav-ink:#fff5f3; --nav-border:rgba(255,245,243,.3); }
 #screen-wrapped[data-month="sep"] { --m-bg:#112118; --m-ink:#f0fdf4; --m-accent:#4ade80; --m-on-accent:#0f2a1a; --m-surface:#1a3527; --m-border:rgba(240,253,244,.16); --m-muted:rgba(240,253,244,.62); --nav-bg:#1a3527; --nav-ink:#f0fdf4; --nav-border:rgba(240,253,244,.3); }
 #screen-wrapped[data-month="oct"] { --m-bg:#1f070c; --m-ink:#fff1f2; --m-accent:#fb7185; --m-on-accent:#330711; --m-surface:#2c0d13; --m-border:rgba(255,241,242,.18); --m-muted:rgba(255,241,242,.62); --nav-bg:#2c0d13; --nav-ink:#fff1f2; --nav-border:rgba(255,241,242,.3); }
-#screen-wrapped[data-month="nov"] { --m-bg:#dfe6ed; --m-ink:#111822; --m-accent:#2563eb; --m-on-accent:#ffffff; --m-surface:#eef2f6; --m-border:rgba(17,24,34,.16); --m-muted:rgba(17,24,34,.62); --nav-bg:#eef2f6; --nav-ink:#111822; --nav-border:rgba(17,24,34,.3); }
+#screen-wrapped[data-month="nov"] { --m-bg:#0d1522; --m-ink:#f2f6fc; --m-accent:#8ab8ff; --m-on-accent:#0b1526; --m-surface:#16233a; --m-border:rgba(242,246,252,.18); --m-muted:rgba(242,246,252,.68); --nav-bg:#16233a; --nav-ink:#f2f6fc; --nav-border:rgba(242,246,252,.3); }
 #screen-wrapped[data-month="dec"] { --m-bg:#0d1024; --m-ink:#fefce8; --m-accent:#facc15; --m-on-accent:#2a2003; --m-surface:#171a36; --m-border:rgba(250,204,21,.3); --m-muted:rgba(254,252,232,.62); --nav-bg:#171a36; --nav-ink:#fefce8; --nav-border:rgba(250,204,21,.4); }
 /* Single-row top controls floating over the photo — no strip box, no bar. */
 .wrapped-header {
@@ -570,11 +570,11 @@ input:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   font-family: var(--font-body); font-weight: 700; text-transform: uppercase;
   letter-spacing: 0.02em; font-size: clamp(2rem, 7vw, 3rem);
 }
-/* Addition only (Nov base palette/layout unchanged): soft mist overlay + quiet vignette. */
+/* Addition only: soft mist overlay + quiet vignette (kept subtle so top text stays crisp). */
 .month-slide[data-month="nov"]::before {
   background-image:
-    radial-gradient(90% 60% at 50% 28%, rgba(255, 255, 255, 0.38), transparent 70%),
-    radial-gradient(120% 100% at 50% 50%, transparent 58%, rgba(17, 24, 34, 0.12));
+    radial-gradient(90% 60% at 50% 28%, rgba(255, 255, 255, 0.16), transparent 70%),
+    radial-gradient(120% 100% at 50% 50%, transparent 58%, rgba(5, 10, 20, 0.28));
   background-size: 160% 160%, 100% 100%;
   animation: calmFloat 12s ease-in-out infinite alternate;
 }
@@ -584,6 +584,18 @@ input:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 }
 .month-slide[data-month="nov"] .month-gallery { gap: 10px; }
 .month-slide[data-month="nov"] .slot-button { background: transparent; border-radius: 2px; }
+/* Nov sheets: text colour pairs with the sampled (stage) surface so story/days/photos text stays readable on any bg tone. */
+#screen-wrapped[data-month="nov"] .story-sheet-panel,
+#screen-wrapped[data-month="nov"] .days-sheet-panel,
+#screen-wrapped[data-month="nov"] .photos-drawer-panel,
+#screen-wrapped[data-month="nov"] .story-sheet-close,
+#screen-wrapped[data-month="nov"] .photos-drawer-close { color: var(--stage-ink, var(--m-ink)); }
+#screen-wrapped[data-month="nov"] .days-sheet-fallback,
+#screen-wrapped[data-month="nov"] .days-sheet-note { color: var(--stage-ink, var(--m-ink)); opacity: 0.72; }
+#screen-wrapped[data-month="nov"] .days-sheet-count,
+#screen-wrapped[data-month="nov"] .photos-drawer-days,
+#screen-wrapped[data-month="nov"] .story-sheet-romantic,
+#screen-wrapped[data-month="nov"] .story-sheet-moments li::before { color: var(--stage-accent, var(--m-accent)); }
 @media (min-width: 900px) {
   .month-layout-swiss-grid .month-content { display: grid; grid-template-columns: 1fr 220px; column-gap: 2rem; align-items: start; }
   .month-layout-swiss-grid .month-topbar { grid-column: 1; }

@@ -138,6 +138,9 @@
     "iska to key moment yahi hai agar milna likha hota to aaj nahi to kal mil hi lenge uss time nahi aapaye nahi mil paye aur uss time ghar mei bhi tum jaldi chali jati lekin dekho bhagwan mila hi diye"
   ];
 
+  /* November: forced dark tone (user report 2026-12-25 — sheet text unreadable); dark edge scrim + dark slate theme keep text readable. */
+  WRAPPED_DATA.months[10].bgTone = "dark";
+
   /* Sum of daysTogether across all months. Never NaN: non-numbers count 0. */
   export function computeTotalDays(data) {
     var months = (data && data.months) || [];

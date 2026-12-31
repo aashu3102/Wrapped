@@ -469,6 +469,13 @@
 - **Key Contracts / Decisions Locked:** The letter appears only after a correct vault answer; wording preserved exactly as supplied.
 - **Handoff Notes:** Verified ESM syntax ✅, logic test ✅ (letter start + thank-you close + closing line + placeholder-gone + answer unchanged asserted), committed + pushed. Hard-refresh → any month → vault → correct answer: secret song plays and the letter shows. Remaining gaps are only optional content (romantic lines, extra key moments, photo captions).
 
+## 2026-12-25 — scrum-master (fix: November theme readability — dark slate + forced dark tone)
+
+- **User Request Handled:** "nov ka theme change karo text padhne mei dikkat ho raha dikh hi nahi raha kuch" — November's Story sheet text was invisible. Root cause: Nov is excluded from the tone ink-remap (keeps its light-theme `--m-ink`), but its bg samples as dark, so sheet panels got the dark sampled `--stage-surface` behind near-black text. Fix: Nov palette changed from light Silver Frost to a dark slate theme (`#0d1522` bg, `#f2f6fc` ink, `#8ab8ff` accent), Nov white mist overlay softened (0.38 → 0.16, vignette deepened), `bgTone` forced `"dark"` for Nov in `data.js` (dark edge scrim behind top text), and Nov sheet panels/close buttons now take `color: var(--stage-ink, …)` with accents from `var(--stage-accent, …)` so text always pairs with the sampled surface on any device/crop.
+- **Files Created / Modified:** `style.css` (Nov palette, mist overlay, sheet ink/accent pairing rules), `data.js` (Nov `bgTone = "dark"` override), `TEAM_MEMORY.md`. Nov layout/photos/bg/audio/story/key moment/days unchanged.
+- **Key Contracts / Decisions Locked:** Stage stays photo-only; only Nov colours + sheet text pairing changed. Apr has the same theoretical pairing risk but was left untouched (out of scope, not reported).
+- **Handoff Notes:** Verified ESM syntax ✅, logic test ✅ (Nov `bgTone` dark + dark palette + pairing rules asserted), CSS braces balanced ✅, committed + pushed. Hard-refresh → November → Story: text clearly readable; top buttons/label readable over the darkened top edge.
+
 ## 2026-12-25 — scrum-master (April story added from user's text)
 
 - **User Request Handled:** User supplied April's story (birthday trip cancelled due to puja, website made from distance; 1 April night missed-the-midnight-wish anger, morning hurt/silence, temple, guilt for making her cry on her birthday, then the photo that made him cry — "mai bht lucky manta aapke hone se meri life mei").
