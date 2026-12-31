@@ -11,9 +11,9 @@
 
   <!-- Persistent background music. Drop your file at ./audio/song.mp3.
        If it is missing the app still works — playback simply stays off. -->
-  <audio id="bg-audio" preload="none" src="./audio/song.mp3"></audio>
+  <audio id="bg-audio" preload="metadata" src="./audio/song.mp3"></audio>
   <!-- Hidden partner player for overlapping Apple-Music-style crossfades. -->
-  <audio id="bg-audio-2" class="bg-audio-spare" preload="none" aria-hidden="true" tabindex="-1"></audio>
+  <audio id="bg-audio-2" class="bg-audio-spare" preload="metadata" aria-hidden="true" tabindex="-1"></audio>
   <div class="audio-controls">
     <button id="audio-toggle" type="button" class="audio-toggle audio-pill" aria-pressed="false" aria-label="Toggle background music">
       <span class="audio-dot" aria-hidden="true"></span><span id="audio-toggle-label">Play Song</span>

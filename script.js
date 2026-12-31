@@ -89,6 +89,8 @@ import { WRAPPED_DATA, computeTotalDays, validateWrappedData } from "./data.js";
     try {
       promise = activeAudio.play();
     } catch (err) {
+      if (err && err.name === "AbortError") return; /* superseded by a newer play/src change */
+      if (err && err.name === "NotAllowedError") { setToggle("off"); return; } /* needs a tap — recoverable, not "Unavailable" */
       if (!tryAudioFallback()) setToggle("unavailable");
       return;
     }
@@ -97,7 +99,9 @@ import { WRAPPED_DATA, computeTotalDays, validateWrappedData } from "./data.js";
         audioStarted = true;
         setToggle("playing");
         if (firstPlay) fadeAudioIn();
-      }).catch(function () {
+      }).catch(function (err) {
+        if (err && err.name === "AbortError") return; /* interrupted by a newer switch — that call owns playback now */
+        if (err && err.name === "NotAllowedError") { setToggle("off"); return; } /* autoplay-blocked: pill tap retries */
         /* Missing month track: retry the global fallback once, then give up quietly. */
         if (!tryAudioFallback()) setToggle("unavailable");
       });
@@ -232,7 +236,10 @@ import { WRAPPED_DATA, computeTotalDays, validateWrappedData } from "./data.js";
       }
       if (promise && typeof promise.then === "function") {
         promise.then(function () { beginCrossfade(src); })
-          .catch(function () { onIncomingError(src); });
+          .catch(function (err) {
+            if (err && err.name === "AbortError") return; /* interrupted by a newer switch/stop — superseding flow owns playback */
+            onIncomingError(src);
+          });
       } else {
         beginCrossfade(src);
       }
@@ -256,11 +263,18 @@ import { WRAPPED_DATA, computeTotalDays, validateWrappedData } from "./data.js";
   /* One pill: tap while off/paused plays; tap while Playing stops + rewinds. */
   audioToggle.addEventListener("click", function () {
     if (!activeAudio) return;
-    if (activeAudio.paused) playAudio();
-    else stopAudio();
+    if (activeAudio.paused) {
+      audioFallbackTried = false; /* a fresh tap always gets a fresh fallback attempt */
+      playAudio();
+    } else stopAudio();
   });
   function onPlayerError(event) {
     if (event.target !== activeAudio) return; /* spare-player errors belong to the crossfade */
+    var mediaErr = activeAudio.error;
+    if (mediaErr && mediaErr.code === 1) return; /* MEDIA_ERR_ABORTED: load interrupted by a src swap — not a failure */
+    if (crossfading) return; /* the incoming crossfade flow owns error handling right now */
+    var srcNow = activeAudio.getAttribute("src") || "";
+    if (srcNow && currentAudioSrc && srcNow !== currentAudioSrc && srcNow !== pendingAudioSrc) return; /* stale error for a superseded track */
     if (!tryAudioFallback()) setToggle("unavailable");
   }
   [audio, spareAudio].forEach(function (player) {
@@ -409,6 +423,18 @@ import { WRAPPED_DATA, computeTotalDays, validateWrappedData } from "./data.js";
     if (!slide || !monthData) return;
     if (BG_MONTHS.indexOf(monthData.id) === -1) return;
     var existing = slide.querySelector(".month-bg-layer");
+    var preferredNow = pickBgSrc(monthData);
+    if (existing && existing.classList.contains("is-ready") && existing.dataset.bgSrc === preferredNow) {
+      /* Already loaded for this viewport: reuse instantly (no re-download/re-decode on Back/resize). */
+      var savedTone = slide.getAttribute("data-bg-tone");
+      if (savedTone) screenWrapped.setAttribute("data-bg-tone", savedTone);
+      if (existing._navVars) {
+        screenWrapped.style.setProperty("--nav-bg", existing._navVars.bg);
+        screenWrapped.style.setProperty("--nav-ink", existing._navVars.ink);
+        screenWrapped.style.setProperty("--nav-border", existing._navVars.border);
+      }
+      return;
+    }
     if (existing) existing.remove();
     slide.removeAttribute("data-bg-tone");
     screenWrapped.removeAttribute("data-bg-tone");
@@ -450,6 +476,8 @@ import { WRAPPED_DATA, computeTotalDays, validateWrappedData } from "./data.js";
       slide.setAttribute("data-bg-tone", tone);
       screenWrapped.setAttribute("data-bg-tone", tone); /* stage-level nav adaptation (Apr/Nov) */
       layer.classList.add("is-ready");
+      layer.dataset.bgSrc = bgImg.getAttribute("src") || ""; /* remember loaded variant for instant reuse */
+      if (sampled) layer._navVars = { bg: sampled.navBg, ink: sampled.ink, border: sampled.navBorder };
     };
     var candidateIndex = 0;
     bgImg.addEventListener("load", applyBgTone);

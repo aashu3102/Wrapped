@@ -214,7 +214,7 @@ input:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .month-slide .month-bg-layer {
   position: fixed; inset: 0; width: 100vw; height: 100dvh;
   z-index: 0; overflow: hidden; pointer-events: none;
-  opacity: 0; transition: opacity 600ms var(--ease-editorial);
+  opacity: 0; transition: opacity 400ms var(--ease-editorial);
 }
 /* Scoped to the active slide only — inactive slides never leak their layer. */
 .month-slide:not(.is-active) .month-bg-layer { display: none; }
