@@ -448,6 +448,13 @@
 - **Key Contracts / Decisions Locked:** October story renders only in the Story sheet; wording preserved exactly as supplied.
 - **Handoff Notes:** Verified ESM syntax ✅, logic test ✅ (story start + Burger King/canteen beats + farewell close + days=1 asserted), committed + pushed. Hard-refresh → October → Story: the single paragraph shows, no placeholder text.
 
+## 2026-12-25 — scrum-master (November story + key moment added from user's text)
+
+- **User Request Handled:** User supplied November's story (planned to come before Diwali but ticketless — that night he kept trying, wandering station to station, no seat anywhere, stopped at the pass near Delhi, very sad/not understanding what happened; asked when to come, she gave a date, went back to attend class then left again for the train, reached Delhi this time, train late to Kanpur so he freshened/changed in the train itself and met her; their movie date — went straight to watch Ramayan, she was so happy, better experience than watching in the room, watched her more than the movie at how lovely she looked, promise to come for Part 2 next year to complete it; after the movie to Zsquare, eating + talking till evening, Ferrero Rocher hype joke vs chole bhature but still fun) plus 1 key moment (if meeting was written, they'd meet today or tomorrow — that time they couldn't meet and she left home early too, but God got them together).
+- **Files Created / Modified:** `data.js` (November `month()` call now passes the verbatim story as `storyText`, `keyMoments` x1 block after the September block; November photos x6/bg/audio/days=1 unchanged), `PROJECT_STATE.md`, `TEAM_MEMORY.md`.
+- **Key Contracts / Decisions Locked:** November story/moment render only in the Story sheet; wording preserved exactly as supplied.
+- **Handoff Notes:** Verified ESM syntax ✅, logic test ✅ (story start + ticketless/movie-date beats + Ferrero close + 1 moment + days=1 asserted), committed + pushed. Hard-refresh → November → Story: the single paragraph shows, key moment listed below. Only December's story remains.
+
 ## 2026-12-25 — scrum-master (April story added from user's text)
 
 - **User Request Handled:** User supplied April's story (birthday trip cancelled due to puja, website made from distance; 1 April night missed-the-midnight-wish anger, morning hurt/silence, temple, guilt for making her cry on her birthday, then the photo that made him cry — "mai bht lucky manta aapke hone se meri life mei").
