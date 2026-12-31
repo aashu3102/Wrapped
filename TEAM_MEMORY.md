@@ -441,6 +441,13 @@
 - **Key Contracts / Decisions Locked:** September story/moments render only in the Story sheet; wording preserved exactly as supplied, including the `sept 03` heading.
 - **Handoff Notes:** Verified ESM syntax ✅, logic test ✅ (story start + first-fight paragraph close + cuddle/dance beat + sept 03/Haunted Adeline + 5 moments + days=3 asserted), committed + pushed. Hard-refresh → September → Story: both parts read in order, all 5 key moments listed below.
 
+## 2026-12-25 — scrum-master (October story added from user's text)
+
+- **User Request Handled:** User supplied October's story (next-day meet: Rave Moti area closed → Burger King chocolate shake; college canteen empty/separate scene → he took a donut, she took a cupcake ("cup cakke"); back to the square, wandered + talked, Wow Momos eaten; farewell — dropped her and headed to Central, sad to leave her yet happy to go home, train standing there but heart not wanting to board, still had to go). No key moments were supplied for October, so none were added (no invented content).
+- **Files Created / Modified:** `data.js` (October `month()` call now passes the verbatim story as `storyText`; October photos x6/bg/audio/days=1 unchanged, `keyMoments` left empty), `PROJECT_STATE.md`, `TEAM_MEMORY.md`.
+- **Key Contracts / Decisions Locked:** October story renders only in the Story sheet; wording preserved exactly as supplied.
+- **Handoff Notes:** Verified ESM syntax ✅, logic test ✅ (story start + Burger King/canteen beats + farewell close + days=1 asserted), committed + pushed. Hard-refresh → October → Story: the single paragraph shows, no placeholder text.
+
 ## 2026-12-25 — scrum-master (April story added from user's text)
 
 - **User Request Handled:** User supplied April's story (birthday trip cancelled due to puja, website made from distance; 1 April night missed-the-midnight-wish anger, morning hurt/silence, temple, guilt for making her cry on her birthday, then the photo that made him cry — "mai bht lucky manta aapke hone se meri life mei").
